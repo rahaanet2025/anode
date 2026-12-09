@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>AnodE</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+	<img class="logo" src="logo.png" alt="">
+	<h1>AnodE</h1>
+	<span id="pill" class="pill">…</span>
+</header>
+
+<main>
+	<section class="col">
+		<h2>Connection</h2>
+		<div class="card">
+			<div class="row">
+				<span class="icon">🚀</span>
+				<div class="text">
+					<div id="state" class="title">Checking the router…</div>
+					<div id="engine" class="sub"></div>
+				</div>
+				<button id="power" class="switch focusable" aria-label="Connect"><span></span></button>
+			</div>
+			<div class="row focusable" id="mode" tabindex="0">
+				<span class="icon">🌐</span>
+				<div class="text">
+					<div class="title">Mode</div>
+					<div id="modeText" class="sub"></div>
+				</div>
+				<span id="modeValue" class="value"></span>
+			</div>
+			<div class="row focusable" id="restart" tabindex="0">
+				<span class="icon">↻</span>
+				<div class="text"><div class="title">Restart the engine</div></div>
+			</div>
+		</div>
+		<p class="note">AnodE runs on your router. In Router mode every device of the home, this TV too, goes through the server.</p>
+	</section>
+
+	<section class="col">
+		<h2>Subscription</h2>
+		<div class="card">
+			<div class="usage">
+				<div id="subTitle" class="title">—</div>
+				<div class="numbers">
+					<div><span class="label">Upload</span><span id="up">—</span></div>
+					<div><span class="label">Download</span><span id="down">—</span></div>
+					<div><span class="label">Total</span><span id="total">—</span></div>
+					<div><span class="label">Expires</span><span id="expire">—</span></div>
+				</div>
+				<div class="bar"><div id="bar"></div></div>
+			</div>
+		</div>
+
+		<h2>Router</h2>
+		<div class="card">
+			<label class="row field">
+				<span class="label">Address</span>
+				<input id="host" class="focusable" type="text" value="192.168.1.1" spellcheck="false">
+			</label>
+			<label class="row field">
+				<span class="label">User</span>
+				<input id="user" class="focusable" type="text" value="root" spellcheck="false">
+			</label>
+			<label class="row field">
+				<span class="label">Password</span>
+				<input id="pass" class="focusable" type="password" value="">
+			</label>
+			<div class="row focusable" id="save" tabindex="0">
+				<span class="icon">✓</span>
+				<div class="text"><div class="title">Save and connect to the router</div></div>
+			</div>
+		</div>
+		<p id="error" class="error"></p>
+	</section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

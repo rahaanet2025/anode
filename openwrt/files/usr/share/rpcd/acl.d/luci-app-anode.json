@@ -1,0 +1,18 @@
+{
+	"luci-app-anode": {
+		"description": "Grant access to AnodE (hiddify-core) settings",
+		"read": {
+			"file": {
+				"/usr/libexec/anode-ctl *": [ "exec" ],
+				"/etc/hiddify-core/config.json": [ "read" ]
+			},
+			"uci": [ "hiddify-core" ]
+		},
+		"write": {
+			"file": {
+				"/etc/hiddify-core/config.json": [ "write" ]
+			},
+			"uci": [ "hiddify-core" ]
+		}
+	}
+}

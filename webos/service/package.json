@@ -1,0 +1,6 @@
+{
+	"name": "com.anode.tv.service",
+	"version": "1.0.0",
+	"description": "Talks to AnodE on the router for the TV app",
+	"main": "service.js"
+}

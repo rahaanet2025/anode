@@ -1,0 +1,59 @@
+/* AnodE TV: the app's grouped cards, sized for 1920 x 1080 and seen from the sofa. */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1920px; height: 1080px; overflow: hidden; }
+body {
+	background: radial-gradient(circle at 20% 0%, #1b2a40 0%, #000 60%);
+	color: #fff;
+	font-family: "LG Smart UI", "Museo Sans", Arial, sans-serif;
+	font-size: 30px;
+}
+header { display: flex; align-items: center; gap: 24px; padding: 48px 96px 24px; }
+header .logo { width: 88px; height: 88px; border-radius: 20px; }
+header h1 { font-size: 56px; font-weight: 600; flex: 1; }
+.pill { padding: 10px 26px; border-radius: 40px; background: #2c2c2e; color: #8e8e93; font-size: 28px; }
+.pill.on { background: rgba(48, 209, 88, .18); color: #30d158; }
+.pill.off { background: rgba(255, 69, 58, .15); color: #ff453a; }
+
+main { display: flex; gap: 64px; padding: 0 96px; }
+.col { flex: 1; }
+h2 { color: #8e8e93; font-size: 26px; font-weight: 600; margin: 24px 0 12px 20px; text-transform: uppercase; letter-spacing: 1px; }
+.card { background: #1c1c1e; border-radius: 24px; overflow: hidden; }
+.row { display: flex; align-items: center; gap: 24px; min-height: 104px; padding: 16px 32px; border-bottom: 1px solid #38383a; }
+.row:last-child { border-bottom: 0; }
+.icon { width: 48px; text-align: center; font-size: 38px; color: #0a84ff; }
+.text { flex: 1; }
+.title { font-size: 34px; }
+.sub { color: #8e8e93; font-size: 24px; margin-top: 4px; }
+.value { color: #8e8e93; }
+.note { color: #8e8e93; font-size: 24px; margin: 16px 20px; line-height: 1.4; }
+.error { color: #ff453a; font-size: 26px; margin: 16px 20px; min-height: 36px; }
+
+.focusable { outline: none; }
+.row.focusable:focus, .row:focus-within { background: #2c3e57; }
+.switch {
+	width: 120px; height: 66px; border-radius: 33px; border: 0; background: #3a3a3c; position: relative;
+	transition: background .2s;
+}
+.switch span {
+	position: absolute; top: 5px; left: 5px; width: 56px; height: 56px; border-radius: 50%; background: #fff;
+	transition: left .2s;
+}
+.switch.on { background: #30d158; }
+.switch.on span { left: 59px; }
+.switch:focus { box-shadow: 0 0 0 6px #0a84ff; }
+
+.usage { padding: 28px 32px; }
+.numbers { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 40px; margin-top: 20px; }
+.numbers div { display: flex; flex-direction: column; }
+.label { color: #8e8e93; font-size: 24px; }
+.numbers span:last-child { font-size: 36px; margin-top: 4px; }
+.bar { height: 10px; border-radius: 5px; background: #3a3a3c; margin-top: 26px; }
+.bar div { height: 10px; border-radius: 5px; background: #0a84ff; width: 0; transition: width .4s; }
+.bar div.warn { background: #ff453a; }
+
+.field .label { width: 170px; }
+.field input {
+	flex: 1; font-size: 32px; color: #fff; background: #2c2c2e; border: 2px solid transparent; border-radius: 14px;
+	padding: 14px 20px;
+}
+.field input:focus { border-color: #0a84ff; }
