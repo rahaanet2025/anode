@@ -297,7 +297,7 @@ jobs:
 
   macos:
     needs: codegen
-    runs-on: macos-26
+    runs-on: macos-latest
     timeout-minutes: 75
     steps:
       - uses: actions/checkout@v6
@@ -352,7 +352,7 @@ jobs:
 
   ios:
     needs: codegen
-    runs-on: macos-26
+    runs-on: macos-latest
     timeout-minutes: 75
     steps:
       - uses: actions/checkout@v6
