@@ -1,11 +1,11 @@
 #!/bin/sh
-# Parvaz for OpenWrt: installs hiddify-core (the engine, with every protocol of the app) from its
-# own release, then the Parvaz page of LuCI (Services > Parvaz) from Parvaz's latest release.
-#   sh -c "$(wget -qO- https://github.com/rahaanet2025/hiddify-app/releases/latest/download/parvaz-openwrt-install.sh)"
+# AnodE for OpenWrt: installs hiddify-core (the engine, with every protocol of the app) from its
+# own release, then the AnodE page of LuCI (Services > AnodE) from AnodE's latest release.
+#   sh -c "$(wget -qO- https://github.com/rahaanet2025/anode/releases/latest/download/anode-openwrt-install.sh)"
 # Run it again to update both.
 set -e
 
-REPO="rahaanet2025/hiddify-app"
+REPO="rahaanet2025/anode"
 CORE_INSTALLER="https://raw.githubusercontent.com/hiddify/hiddify-core/main/installer.sh"
 
 say() { printf '\033[1;34m%s\033[0m\n' "$*"; }
@@ -29,16 +29,16 @@ else
 	sh "$tmp/core-installer.sh"
 fi
 
-say "2/3 the Parvaz page"
+say "2/3 the AnodE page"
 fetch "https://api.github.com/repos/$REPO/releases/latest" "$tmp/release.json"
-url="$(grep -o '"browser_download_url": *"[^"]*luci-app-parvaz-[0-9][^"]*\.tar\.gz"' "$tmp/release.json" | head -n 1 | sed 's/.*"\(https[^"]*\)"/\1/')"
-[ -n "$url" ] || { echo "no luci-app-parvaz in the latest release of $REPO" >&2; exit 1; }
-fetch "$url" "$tmp/luci-app-parvaz.tar.gz"
-tar -xzf "$tmp/luci-app-parvaz.tar.gz" -C /
-chmod 0755 /usr/libexec/parvaz-ctl
+url="$(grep -o '"browser_download_url": *"[^"]*luci-app-anode-[0-9][^"]*\.tar\.gz"' "$tmp/release.json" | head -n 1 | sed 's/.*"\(https[^"]*\)"/\1/')"
+[ -n "$url" ] || { echo "no luci-app-anode in the latest release of $REPO" >&2; exit 1; }
+fetch "$url" "$tmp/luci-app-anode.tar.gz"
+tar -xzf "$tmp/luci-app-anode.tar.gz" -C /
+chmod 0755 /usr/libexec/anode-ctl
 
 say "3/3 LuCI"
 rm -f /tmp/luci-indexcache* /tmp/luci-modulecache/* 2>/dev/null || true
 /etc/init.d/rpcd reload 2>/dev/null || true
 
-say "Done: open LuCI > Services > Parvaz, paste your subscription link and connect."
+say "Done: open LuCI > Services > AnodE, paste your subscription link and connect."

@@ -1,0 +1,13 @@
+{
+	"admin/services/anode": {
+		"title": "AnodE",
+		"order": 30,
+		"action": {
+			"type": "view",
+			"path": "anode/main"
+		},
+		"depends": {
+			"acl": [ "luci-app-anode" ]
+		}
+	}
+}
