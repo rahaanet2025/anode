@@ -38,8 +38,14 @@ jobs:
   codegen:
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    outputs:
+      # the runner of the Apple builds, from tool/parvaz/mac-runner: the label changes with
+      # GitHub's capacity, and one line there is all a change takes
+      mac: ${{ steps.runner.outputs.mac }}
     steps:
       - uses: actions/checkout@v6
+      - id: runner
+        run: echo "mac=$(tr -d '[:space:]' < tool/parvaz/mac-runner)" >> "$GITHUB_OUTPUT"
       - run: bash tool/parvaz/apply.sh
       - uses: subosito/flutter-action@fd55f4c5af5b953cc57a2be44cb082c8f6635e8e # v2.21.0
         with:
@@ -203,7 +209,12 @@ jobs:
       - run: tar -xzf .generated-code/generated-code.tar.gz && rm -rf .generated-code
       - name: Build tools, packages and core
         run: |
-          bash tool/parvaz/log.sh linux-${{ matrix.arch }} make ${{ matrix.platform }}-install-deps
+          # the arm64 mirror at times lists packages it no longer has: update and try again
+          for try in 1 2 3; do
+            bash tool/parvaz/log.sh linux-${{ matrix.arch }} make ${{ matrix.platform }}-install-deps && break
+            [[ $try == 3 ]] && exit 1
+            sleep 60; sudo apt-get update -y || true
+          done
           echo "$HOME/.pub-cache/bin" >> "$GITHUB_PATH"
           if [[ "${{ matrix.arch }}" == arm64 ]]; then echo "$HOME/develop/flutter/bin" >> "$GITHUB_PATH"; export PATH="$HOME/develop/flutter/bin:$PATH"; fi
           export PATH="$HOME/.pub-cache/bin:$PATH"
@@ -297,7 +308,7 @@ jobs:
 
   macos:
     needs: codegen
-    runs-on: macos-latest
+    runs-on: ${{ needs.codegen.outputs.mac }}
     timeout-minutes: 75
     steps:
       - uses: actions/checkout@v6
@@ -352,7 +363,7 @@ jobs:
 
   ios:
     needs: codegen
-    runs-on: macos-latest
+    runs-on: ${{ needs.codegen.outputs.mac }}
     timeout-minutes: 75
     steps:
       - uses: actions/checkout@v6
