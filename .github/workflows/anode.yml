@@ -139,6 +139,12 @@ jobs:
           bash tool/anode/log.sh android make android-apk-install-deps
           echo "$HOME/.pub-cache/bin" >> "$GITHUB_PATH"
           SKIP_CODEGEN=1 bash tool/anode/log.sh android make android-apk-prepare
+      # a release signed with a throwaway key could not be updated by the next one
+      - name: Releases need the signing key
+        if: env.HAS_KEY != 'true' && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v'))
+        run: |
+          echo "::error::Add the ANDROID_SIGNING_* repository secrets (see the README) before releasing"
+          exit 1
       - name: Signing key
         if: env.HAS_KEY == 'true'
         env:
