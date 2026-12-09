@@ -1,0 +1,16 @@
+{
+	"id": "com.anode.tv",
+	"version": "1.0.0",
+	"vendor": "AnodE",
+	"type": "web",
+	"main": "index.html",
+	"title": "AnodE",
+	"icon": "icon.png",
+	"largeIcon": "largeIcon.png",
+	"splashBackground": "splash.png",
+	"bgColor": "#000000",
+	"iconColor": "#182433",
+	"resolution": "1920x1080",
+	"disableBackHistoryAPI": true,
+	"requiredACG": []
+}

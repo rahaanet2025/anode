@@ -1,0 +1,10 @@
+{
+	"id": "com.anode.tv.service",
+	"description": "AnodE TV: the router link",
+	"services": [
+		{
+			"name": "com.anode.tv.service",
+			"description": "Runs anode-ctl on the router through its ubus web API"
+		}
+	]
+}
