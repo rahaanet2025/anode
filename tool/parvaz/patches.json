@@ -1,0 +1,237 @@
+[
+ {
+  "file": "android/app/build.gradle",
+  "old": "    defaultConfig {\n        applicationId \"app.hiddify.com\"\n        minSdkVersion flutter.minSdkVersion\n",
+  "new": "    defaultConfig {\n        applicationId \"app.parvaz.client\"\n        minSdkVersion flutter.minSdkVersion\n"
+ },
+ {
+  "file": "android/app/src/main/AndroidManifest.xml",
+  "old": "        android:icon=\"@mipmap/ic_launcher\"\n        android:label=\"Hiddify\"\n        android:roundIcon=\"@mipmap/ic_launcher_round\"\n",
+  "new": "        android:icon=\"@mipmap/ic_launcher\"\n        android:label=\"Parvaz\"\n        android:roundIcon=\"@mipmap/ic_launcher_round\"\n"
+ },
+ {
+  "file": "android/app/src/main/AndroidManifest.xml",
+  "old": "            android:exported=\"false\"\n            android:label=\"Hiddify\">\n            <intent-filter>\n",
+  "new": "            android:exported=\"false\"\n            android:label=\"Parvaz\">\n            <intent-filter>\n"
+ },
+ {
+  "file": "android/app/src/main/res/xml/shortcuts.xml",
+  "old": "            android:targetClass=\"com.hiddify.hiddify.ShortcutActivity\"\n            android:targetPackage=\"app.hiddify.com\" />\n    </shortcut>\n",
+  "new": "            android:targetClass=\"com.hiddify.hiddify.ShortcutActivity\"\n            android:targetPackage=\"app.parvaz.client\" />\n    </shortcut>\n"
+ },
+ {
+  "file": "ios/Runner/Info.plist",
+  "old": "\t<key>CFBundleDisplayName</key>\n\t<string>Hiddify</string>\n\t<key>CFBundleExecutable</key>\n",
+  "new": "\t<key>CFBundleDisplayName</key>\n\t<string>Parvaz</string>\n\t<key>CFBundleExecutable</key>\n"
+ },
+ {
+  "file": "lib/core/model/constants.dart",
+  "old": "abstract class Constants {\n  static const appName = \"Hiddify\";\n  static const githubUrl = \"https://github.com/hiddify/hiddify-next\";\n  static const licenseUrl = \"https://github.com/hiddify/hiddify-next?tab=License-1-ov-file#readme\";\n  static const githubReleasesApiUrl = \"https://api.github.com/repos/hiddify/hiddify-app/releases\";\n  static const githubLatestReleaseUrl = \"https://github.com/hiddify/hiddify-app/releases/latest\";\n  static const telegramChannelUrl = \"https://t.me/hiddify\";\n",
+  "new": "abstract class Constants {\n  static const appName = \"Parvaz\";\n  static const githubUrl = \"https://github.com/rahaanet2025/hiddify-app\";\n  static const licenseUrl = \"https://github.com/rahaanet2025/hiddify-app?tab=License-1-ov-file#readme\";\n  static const githubReleasesApiUrl = \"https://api.github.com/repos/rahaanet2025/hiddify-app/releases\";\n  static const githubLatestReleaseUrl = \"https://github.com/rahaanet2025/hiddify-app/releases/latest\";\n  static const telegramChannelUrl = \"https://t.me/hiddify\";\n"
+ },
+ {
+  "file": "lib/core/model/constants.dart",
+  "old": "  static const bugReportTelegramName = \"@$bugReportTelegramBot\";\n  static const bugReportGithubIssueUrl = \"https://github.com/hiddify/hiddify-app/issues/new\";\n  static const privacyPolicyUrl = \"https://hiddify.com/privacy-policy/\";\n",
+  "new": "  static const bugReportTelegramName = \"@$bugReportTelegramBot\";\n  static const bugReportGithubIssueUrl = \"https://github.com/rahaanet2025/hiddify-app/issues/new\";\n  static const privacyPolicyUrl = \"https://hiddify.com/privacy-policy/\";\n"
+ },
+ {
+  "file": "lib/core/router/adaptive_layout/my_adaptive_layout.dart",
+  "old": "                    child: NavigationBar(\n                      selectedIndex: navigationShell.currentIndex <= 1 ? navigationShell.currentIndex : 0,\n                      destinations: _navDests(_actions(t, showProfilesAction, isMobileBreakpoint)),\n",
+  "new": "                    child: NavigationBar(\n                      selectedIndex: navigationShell.currentIndex,\n                      destinations: _navDests(_actions(t, showProfilesAction, isMobileBreakpoint)),\n"
+ },
+ {
+  "file": "lib/core/router/adaptive_layout/my_adaptive_layout.dart",
+  "old": "\n  List<ShellRouteAction> _actions(Translations t, bool showProfilesAction, bool isMobileBreakpoint) => [\n",
+  "new": "\n  // Parvaz: Home, Config, Data, Settings on every layout, in the order of parvazBranches\n  List<ShellRouteAction> _actions(Translations t, bool showProfilesAction, bool isMobileBreakpoint) => [\n"
+ },
+ {
+  "file": "lib/core/router/adaptive_layout/my_adaptive_layout.dart",
+  "old": "  List<ShellRouteAction> _actions(Translations t, bool showProfilesAction, bool isMobileBreakpoint) => [\n    ShellRouteAction(Icons.power_settings_new_rounded, t.pages.home.title),\n    if (showProfilesAction && !isMobileBreakpoint) ShellRouteAction(Icons.view_list_rounded, t.pages.profiles.title),\n    ShellRouteAction(Icons.settings_rounded, t.pages.settings.title),\n",
+  "new": "  List<ShellRouteAction> _actions(Translations t, bool showProfilesAction, bool isMobileBreakpoint) => [\n    ShellRouteAction(Icons.home_rounded, t.pages.home.title),\n    ShellRouteAction(Icons.folder_open_rounded, 'Config'),\n    ShellRouteAction(Icons.monitor_heart_outlined, 'Data'),\n    ShellRouteAction(Icons.settings_rounded, t.pages.settings.title),\n"
+ },
+ {
+  "file": "lib/core/router/adaptive_layout/my_adaptive_layout.dart",
+  "old": "    ShellRouteAction(Icons.settings_rounded, t.pages.settings.title),\n    if (!isMobileBreakpoint) ShellRouteAction(Icons.description_rounded, t.pages.logs.title),\n    if (!isMobileBreakpoint) ShellRouteAction(Icons.info_rounded, t.pages.about.title),\n  ];\n",
+  "new": "    ShellRouteAction(Icons.settings_rounded, t.pages.settings.title),\n  ];\n"
+ },
+ {
+  "file": "lib/core/router/go_router/routing_config_notifier.dart",
+  "old": "import 'package:hiddify/features/proxy/overview/proxies_overview_page.dart';\nimport 'package:hiddify/features/route_rules/notifier/rule_notifier.dart';\n",
+  "new": "import 'package:hiddify/features/proxy/overview/proxies_overview_page.dart';\nimport 'package:hiddify/features/rocket/rocket_config_page.dart';\nimport 'package:hiddify/features/rocket/rocket_data_page.dart';\nimport 'package:hiddify/features/rocket/rocket_home_page.dart';\nimport 'package:hiddify/features/route_rules/notifier/rule_notifier.dart';\n"
+ },
+ {
+  "file": "lib/core/router/go_router/routing_config_notifier.dart",
+  "old": "  'profiles': FocusScopeNode(),\n  'settings': FocusScopeNode(),\n",
+  "new": "  'profiles': FocusScopeNode(),\n  'data': FocusScopeNode(),\n  'settings': FocusScopeNode(),\n"
+ },
+ {
+  "file": "lib/core/router/go_router/routing_config_notifier.dart",
+  "old": "\nString getNameOfBranch(bool isMobileBreakpoint, bool showProfilesAction, int index) => isMobileBreakpoint\n    ? ['home', 'settings'][index]\n    : ['home', if (showProfilesAction) 'profiles', 'settings', 'logs', 'about'][index];\n\n",
+  "new": "\n/// Parvaz has the same four tabs on every layout, as Shadowrocket: Home, Config, Data, Settings.\nconst parvazBranches = ['home', 'profiles', 'data', 'settings'];\n\n"
+ },
+ {
+  "file": "lib/core/router/go_router/routing_config_notifier.dart",
+  "old": "\nint getIndexOfBranch(bool isMobileBreakpoint, bool showProfilesAction, String name) => isMobileBreakpoint\n    ? ['home', 'settings'].indexOf(name)\n    : ['home', if (showProfilesAction) 'profiles', 'settings', 'logs', 'about'].indexOf(name);\n\n",
+  "new": "\nString getNameOfBranch(bool isMobileBreakpoint, bool showProfilesAction, int index) => parvazBranches[index];\n\nint getIndexOfBranch(bool isMobileBreakpoint, bool showProfilesAction, String name) => parvazBranches.indexOf(name);\n\n"
+ },
+ {
+  "file": "lib/core/router/go_router/routing_config_notifier.dart",
+  "old": "                  path: '/home',\n                  builder: (_, _) => FocusScope(node: branchesScope['home'], child: const HomePage()),\n                  routes: <GoRoute>[\n",
+  "new": "                  path: '/home',\n                  builder: (_, _) => FocusScope(node: branchesScope['home'], child: const RocketHomePage()),\n                  routes: <GoRoute>[\n"
+ },
+ {
+  "file": "lib/core/router/go_router/routing_config_notifier.dart",
+  "old": "                    ),\n                    if (isMobileBreakpoint)\n                      GoRoute(\n                        name: 'profileDetails',\n                        path: 'profile-details/:id',\n                        pageBuilder: (_, state) => customTransition(\n                          TransitionType.fade,\n                          state.pageKey,\n                          ProfileDetailsPage(id: state.pathParameters['id']!),\n                        ),\n                      ),\n                  ],\n",
+  "new": "                    ),\n                  ],\n"
+ },
+ {
+  "file": "lib/core/router/go_router/routing_config_notifier.dart",
+  "old": "            ),\n            if (showProfilesAction)\n              StatefulShellBranch(\n                routes: <GoRoute>[\n",
+  "new": "            ),\n            StatefulShellBranch(\n                routes: <GoRoute>[\n"
+ },
+ {
+  "file": "lib/core/router/go_router/routing_config_notifier.dart",
+  "old": "                    path: '/profiles',\n                    builder: (_, _) => FocusScope(node: branchesScope['profiles'], child: const ProfilesPage()),\n                    routes: <GoRoute>[\n",
+  "new": "                    path: '/profiles',\n                    builder: (_, _) => FocusScope(node: branchesScope['profiles'], child: const RocketConfigPage()),\n                    routes: <GoRoute>[\n"
+ },
+ {
+  "file": "lib/core/router/go_router/routing_config_notifier.dart",
+  "old": "              ),\n            StatefulShellBranch(\n",
+  "new": "              ),\n            StatefulShellBranch(\n              routes: <GoRoute>[\n                GoRoute(\n                  name: 'data',\n                  path: '/data',\n                  builder: (_, _) => FocusScope(node: branchesScope['data'], child: const RocketDataPage()),\n                ),\n              ],\n            ),\n            StatefulShellBranch(\n"
+ },
+ {
+  "file": "lib/core/router/go_router/routing_config_notifier.dart",
+  "old": "                    ),\n                    if (isMobileBreakpoint) ...[\n                      GoRoute(\n",
+  "new": "                    ),\n                    ...[\n                      GoRoute(\n"
+ },
+ {
+  "file": "lib/core/router/go_router/routing_config_notifier.dart",
+  "old": "            ),\n            if (!isMobileBreakpoint) ...[\n              StatefulShellBranch(\n                routes: <GoRoute>[\n                  GoRoute(\n                    name: 'logs',\n                    path: '/logs',\n                    builder: (_, _) => FocusScope(node: branchesScope['logs'], child: const LogsPage()),\n                  ),\n                ],\n              ),\n              StatefulShellBranch(\n                routes: <GoRoute>[\n                  GoRoute(\n                    name: 'about',\n                    path: '/about',\n                    builder: (_, _) => FocusScope(node: branchesScope['about'], child: const AboutPage()),\n                  ),\n                ],\n              ),\n            ],\n          ],\n",
+  "new": "            ),\n          ],\n"
+ },
+ {
+  "file": "lib/features/app/widget/app.dart",
+  "old": "const _telegramOfferEvery = Duration(days: 30);\n\n",
+  "new": "const _telegramOfferEvery = Duration(days: 30);\n\n\n/// Parvaz offers no Telegram channel.\nconst _parvazNoChannelOffer = true;\n\n"
+ },
+ {
+  "file": "lib/features/app/widget/app.dart",
+  "old": "      final telegramOffer = Timer(_telegramOfferDelay, () async {\n        if (!ref.read(Preferences.introCompleted)) return;\n        final now = DateTime.now();\n",
+  "new": "      final telegramOffer = Timer(_telegramOfferDelay, () async {\n        // Parvaz: the upstream channel is not offered\n        if (_parvazNoChannelOffer || !ref.read(Preferences.introCompleted)) return;\n        final now = DateTime.now();\n"
+ },
+ {
+  "file": "lib/features/app_based_routing/data/app_list_contribution.dart",
+  "old": "        '$counts\\n'\n        'Hiddify $appVersion ($build) · $os $osVersion';\n  }\n",
+  "new": "        '$counts\\n'\n        'Parvaz $appVersion ($build) · $os $osVersion';\n  }\n"
+ },
+ {
+  "file": "lib/features/app_update/model/install_kind.dart",
+  "old": "          release.asset(switch (abis.firstOrNull) {\n                'arm64-v8a' => 'Hiddify-Android-arm64.apk',\n                'armeabi-v7a' => 'Hiddify-Android-arm7.apk',\n                'x86_64' => 'Hiddify-Android-x86_64.apk',\n                _ => 'Hiddify-Android-universal.apk',\n              }) ??\n",
+  "new": "          release.asset(switch (abis.firstOrNull) {\n                'arm64-v8a' => 'Parvaz-Android-arm64.apk',\n                'armeabi-v7a' => 'Parvaz-Android-arm7.apk',\n                'x86_64' => 'Parvaz-Android-x86_64.apk',\n                _ => 'Parvaz-Android-universal.apk',\n              }) ??\n"
+ },
+ {
+  "file": "lib/features/app_update/model/install_kind.dart",
+  "old": "              }) ??\n              release.asset('Hiddify-Android-universal.apk'),\n        windowsSetup => release.asset('Hiddify-Windows-Setup-x64.exe'),\n        linuxAppImage => release.asset('Hiddify-Linux-${arm64 ? 'arm64' : 'x64'}.AppImage'),\n        linuxDeb => release.asset('Hiddify-Debian-${arm64 ? 'arm64' : 'x64'}.deb'),\n        macOS => release.asset('Hiddify-MacOS.dmg'),\n        store || windowsPortable || linuxOther => null,\n",
+  "new": "              }) ??\n              release.asset('Parvaz-Android-universal.apk'),\n        windowsSetup => release.asset('Parvaz-Windows-Setup-x64.exe'),\n        linuxAppImage => release.asset('Parvaz-Linux-${arm64 ? 'arm64' : 'x64'}.AppImage'),\n        linuxDeb => release.asset('Parvaz-Debian-${arm64 ? 'arm64' : 'x64'}.deb'),\n        macOS => release.asset('Parvaz-MacOS.dmg'),\n        store || windowsPortable || linuxOther => null,\n"
+ },
+ {
+  "file": "lib/features/crash_report/widget/crash_report_dialog.dart",
+  "old": "          ),\n          onPressed: _report == null || uploading ? null : _uploadToHiddify,\n          icon: uploading\n",
+  "new": "          ),\n          onPressed: null, // Parvaz: no upload to the upstream server; save or share the report instead\n          icon: uploading\n"
+ },
+ {
+  "file": "lib/features/profile/add/phone_import/phone_import_page.dart",
+  "old": "    '<title>${e(t.title)}</title><style>$_css</style></head><body><main class=\"wrap\">',\n    '<header class=\"brand\"><span class=\"logo\">$_logo</span><span class=\"word\">Hiddify</span></header>',\n    '<h1>${e(t.title)}</h1><p class=\"intro\">${e(t.intro)}</p>',\n",
+  "new": "    '<title>${e(t.title)}</title><style>$_css</style></head><body><main class=\"wrap\">',\n    '<header class=\"brand\"><span class=\"logo\">$_logo</span><span class=\"word\">Parvaz</span></header>',\n    '<h1>${e(t.title)}</h1><p class=\"intro\">${e(t.intro)}</p>',\n"
+ },
+ {
+  "file": "lib/features/settings/overview/settings_page.dart",
+  "old": "            ),\n          if (Breakpoint(context).isMobile()) ...[\n            SettingsSection(\n",
+  "new": "            ),\n          // Parvaz: logs and about live here on every layout (the rail has four tabs)\n          ...[\n            SettingsSection(\n"
+ },
+ {
+  "file": "linux/my_application.cc",
+  "old": "    gtk_widget_show(GTK_WIDGET(header_bar));\n    gtk_header_bar_set_title(header_bar, \"Hiddify\");\n    gtk_header_bar_set_show_close_button(header_bar, TRUE);\n",
+  "new": "    gtk_widget_show(GTK_WIDGET(header_bar));\n    gtk_header_bar_set_title(header_bar, \"Parvaz\");\n    gtk_header_bar_set_show_close_button(header_bar, TRUE);\n"
+ },
+ {
+  "file": "linux/my_application.cc",
+  "old": "  {\n    gtk_window_set_title(window, \"Hiddify\");\n  }\n",
+  "new": "  {\n    gtk_window_set_title(window, \"Parvaz\");\n  }\n"
+ },
+ {
+  "file": "linux/packaging/appimage/make_config.yaml",
+  "old": "display_name: Hiddify\n\n",
+  "new": "display_name: Parvaz\n\n"
+ },
+ {
+  "file": "linux/packaging/deb/make_config.yaml",
+  "old": "display_name: Hiddify\npackage_name: hiddify\n",
+  "new": "display_name: Parvaz\npackage_name: hiddify\n"
+ },
+ {
+  "file": "linux/packaging/rpm/make_config.yaml",
+  "old": "display_name: Hiddify\nurl: https://github.com/hiddify/hiddify-app\n",
+  "new": "display_name: Parvaz\nurl: https://github.com/hiddify/hiddify-app\n"
+ },
+ {
+  "file": "macos/Runner/Info.plist",
+  "old": "\t<string>6.0</string>\n\t<key>CFBundleName</key>\n",
+  "new": "\t<string>6.0</string>\n\t<key>CFBundleDisplayName</key>\n\t<string>Parvaz</string>\n\t<key>CFBundleName</key>\n"
+ },
+ {
+  "file": "macos/Runner/Info.plist",
+  "old": "\t<key>CFBundleName</key>\n\t<string>$(PRODUCT_NAME)</string>\n\t<key>CFBundlePackageType</key>\n",
+  "new": "\t<key>CFBundleName</key>\n\t<string>Parvaz</string>\n\t<key>CFBundlePackageType</key>\n"
+ },
+ {
+  "file": "pubspec.yaml",
+  "old": "publish_to: \"none\"\nversion: 6.0.0+60000\n\n",
+  "new": "publish_to: \"none\"\nversion: 6.0.1+60001\n\n"
+ },
+ {
+  "file": "windows/packaging/exe/make_config.yaml",
+  "old": "app_id: 6L903538-42B1-4596-G479-BJ779F21A65D\npublisher_name: Hiddify\npublisher_url: https://github.com/hiddify/hiddify-app\ndisplay_name: Hiddify\ncreate_desktop_icon: true\n",
+  "new": "app_id: 3F1C2A7E-5B8D-4E6A-9C40-7D2B1E8F6A35\npublisher_name: Parvaz\npublisher_url: https://github.com/rahaanet2025/hiddify-app\ndisplay_name: Parvaz\ncreate_desktop_icon: true\n"
+ },
+ {
+  "file": "windows/packaging/exe/make_config.yaml",
+  "old": "create_desktop_icon: true\ninstall_dir_name: \"{autopf64}\\\\Hiddify\"\nsetup_icon_file: windows\\runner\\resources\\app_icon.ico\n",
+  "new": "create_desktop_icon: true\ninstall_dir_name: \"{autopf64}\\\\Parvaz\"\nsetup_icon_file: windows\\runner\\resources\\app_icon.ico\n"
+ },
+ {
+  "file": "windows/runner/Runner.rc",
+  "old": "        BEGIN\n            VALUE \"CompanyName\", \"Hiddify\" \"\\0\"\n            VALUE \"FileDescription\", \"Hiddify\" \"\\0\"\n            VALUE \"FileVersion\", VERSION_AS_STRING \"\\0\"\n",
+  "new": "        BEGIN\n            VALUE \"CompanyName\", \"Parvaz\" \"\\0\"\n            VALUE \"FileDescription\", \"Parvaz\" \"\\0\"\n            VALUE \"FileVersion\", VERSION_AS_STRING \"\\0\"\n"
+ },
+ {
+  "file": "windows/runner/Runner.rc",
+  "old": "            VALUE \"InternalName\", \"hiddify\" \"\\0\"\n            VALUE \"LegalCopyright\", \"Copyright (C) 2023 Hiddify.com. All rights reserved.\" \"\\0\"\n            VALUE \"OriginalFilename\", \"Hiddify.exe\" \"\\0\"\n",
+  "new": "            VALUE \"InternalName\", \"hiddify\" \"\\0\"\n            VALUE \"LegalCopyright\", \"Parvaz, a fork of Hiddify (GPL-3.0 with the Hiddify terms).\" \"\\0\"\n            VALUE \"OriginalFilename\", \"Hiddify.exe\" \"\\0\"\n"
+ },
+ {
+  "file": "windows/runner/main.cpp",
+  "old": "  if (wcsstr(command_line, L\"--autostart\") != nullptr &&\n      ::FindWindow(L\"FLUTTER_RUNNER_WIN32_WINDOW\", L\"Hiddify\") != nullptr)\n  {\n",
+  "new": "  if (wcsstr(command_line, L\"--autostart\") != nullptr &&\n      ::FindWindow(L\"FLUTTER_RUNNER_WIN32_WINDOW\", L\"Parvaz\") != nullptr)\n  {\n"
+ },
+ {
+  "file": "windows/runner/main.cpp",
+  "old": "  // You may ignore the result if you need to create another window.\n  if (SendAppLinkToInstance(L\"Hiddify\"))\n  {\n",
+  "new": "  // You may ignore the result if you need to create another window.\n  if (SendAppLinkToInstance(L\"Parvaz\"))\n  {\n"
+ },
+ {
+  "file": "windows/runner/main.cpp",
+  "old": "\n  HANDLE hMutexInstance = CreateMutex(NULL, TRUE, L\"HiddifyMutex\");\n  HWND handle = FindWindowA(NULL, \"Hiddify\");\n\n",
+  "new": "\n  HANDLE hMutexInstance = CreateMutex(NULL, TRUE, L\"ParvazMutex\");\n  HWND handle = FindWindowA(NULL, \"Parvaz\");\n\n"
+ },
+ {
+  "file": "windows/runner/main.cpp",
+  "old": "    FlutterWindow window(project);\n    if (window.SendAppLinkToInstance(L\"Hiddify\"))\n    {\n",
+  "new": "    FlutterWindow window(project);\n    if (window.SendAppLinkToInstance(L\"Parvaz\"))\n    {\n"
+ },
+ {
+  "file": "windows/runner/main.cpp",
+  "old": "  Win32Window::Size size(1280, 720);\n  if (!window.Create(L\"Hiddify\", origin, size))\n  {\n",
+  "new": "  Win32Window::Size size(1280, 720);\n  if (!window.Create(L\"Parvaz\", origin, size))\n  {\n"
+ }
+]
