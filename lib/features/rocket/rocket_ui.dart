@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
-/// The look of Parvaz's pages: grouped rounded cards on a plain background, as iOS settings and
+/// The look of AnodE's pages: grouped rounded cards on a plain background, as iOS settings and
 /// Shadowrocket lay them out.
 abstract class Rocket {
   static const accent = Color(0xFF0A84FF);
