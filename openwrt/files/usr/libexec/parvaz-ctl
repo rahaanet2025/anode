@@ -1,0 +1,87 @@
+#!/bin/sh
+# The LuCI page's helper for hiddify-core, the engine Parvaz runs on the router.
+#   parvaz-ctl status | start | stop | restart | enable | disable | mode <router|proxy> | subinfo | log
+# Prints JSON for status and subinfo, text for the rest.
+
+SERVICE=hiddify-core
+INIT=/etc/init.d/$SERVICE
+
+conffile() {
+	f="$(uci -q get $SERVICE.main.conffile)"
+	echo "${f:-/etc/hiddify-core/config.json}"
+}
+
+# The subscription link in the config file, when the file is one.
+source_url() {
+	f="$(conffile)"
+	[ -s "$f" ] || return 1
+	head -c 4096 "$f" | tr -d '\r' | sed -n '1{/^https\{0,1\}:\/\//p}'
+}
+
+json_str() {
+	# a JSON string of $1
+	printf '"%s"' "$(printf '%s' "$1" | sed -e 's/\\/\\\\/g' -e 's/"/\\"/g' | tr -d '\n\r\t')"
+}
+
+case "$1" in
+status)
+	installed=false; running=false; enabled=false; version=""
+	if [ -x "$INIT" ]; then
+		installed=true
+		version="$($SERVICE version 2>/dev/null | head -n 1)"
+		[ "$(uci -q get $SERVICE.main.enabled)" = "1" ] && "$INIT" enabled && enabled=true
+		if ubus call service list "{\"name\":\"$SERVICE\"}" 2>/dev/null | grep -q '"running": true'; then
+			running=true
+		fi
+	fi
+	mode="$(uci -q get $SERVICE.main.mode)"
+	f="$(conffile)"
+	kind=empty
+	if [ -s "$f" ]; then
+		if [ -n "$(source_url)" ]; then kind=link; else kind=config; fi
+	fi
+	printf '{"installed":%s,"running":%s,"enabled":%s,"mode":%s,"version":%s,"conffile":%s,"source":%s}\n' \
+		"$installed" "$running" "$enabled" "$(json_str "${mode:-proxy}")" "$(json_str "$version")" \
+		"$(json_str "$f")" "$(json_str "$kind")"
+	;;
+start|stop|restart)
+	"$INIT" "$1"
+	;;
+enable)
+	uci set $SERVICE.main.enabled='1' && uci commit $SERVICE
+	"$INIT" enable
+	"$INIT" restart
+	;;
+disable)
+	"$INIT" stop
+	uci set $SERVICE.main.enabled='0' && uci commit $SERVICE
+	"$INIT" disable
+	;;
+mode)
+	case "$2" in router|proxy) ;; *) echo "mode is router or proxy" >&2; exit 1 ;; esac
+	uci set $SERVICE.main.mode="$2" && uci commit $SERVICE
+	"$INIT" restart
+	;;
+subinfo)
+	# The subscription's own numbers, from its headers (subscription-userinfo, profile-title),
+	# as the apps show them.
+	url="$(source_url)"
+	[ -n "$url" ] || { echo '{}'; exit 0; }
+	ua="HiddifyNext/4.0.0 (linux) like ClashMeta v2ray sing-box"
+	if command -v curl >/dev/null 2>&1; then
+		headers="$(curl -sSL -m 20 -A "$ua" -D - -o /dev/null "$url" 2>/dev/null)"
+	else
+		headers="$(wget -S -T 20 -U "$ua" -O /dev/null "$url" 2>&1)"
+	fi
+	info="$(printf '%s\n' "$headers" | grep -i 'subscription-userinfo:' | tail -n 1 | sed 's/^[^:]*:[[:space:]]*//' | tr -d '\r')"
+	title="$(printf '%s\n' "$headers" | grep -i 'profile-title:' | tail -n 1 | sed 's/^[^:]*:[[:space:]]*//' | tr -d '\r')"
+	printf '{"userinfo":%s,"title":%s}\n' "$(json_str "$info")" "$(json_str "$title")"
+	;;
+log)
+	logread -e "$SERVICE" 2>/dev/null | tail -n "${2:-200}"
+	;;
+*)
+	echo "usage: $0 status|start|stop|restart|enable|disable|mode <router|proxy>|subinfo|log" >&2
+	exit 1
+	;;
+esac
