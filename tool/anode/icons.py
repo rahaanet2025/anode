@@ -169,9 +169,13 @@ def main():
         if not os.path.isdir(os.path.join(ROOT, base)):
             continue
         remove(f"{base}/Assets/logo.svg")
-        ART.convert("RGB").save(path(f"{base}/Assets/anode.png"))
+        # 1024 px: a layer is drawn at its picture's size on the 1024 pt canvas, and a smaller one
+        # leaves a border of the background around it
+        art(1024).convert("RGB").save(path(f"{base}/Assets/anode.png"))
         write(f"{base}/icon.json", json.dumps(icon_json, indent=2) + "\n")
 
+    # iOS launch screen: the artwork's background behind the launch image.
+    Image.new("RGB", (8, 8), BG).save(path("ios/Runner/Assets.xcassets/LaunchBackground.imageset/background.png"))
     # iOS launch image.
     for suffix, size in {"": 200, "@2x": 400, "@3x": 600}.items():
         masked(art(size)).save(path(f"ios/Runner/Assets.xcassets/LaunchImage.imageset/LaunchImage{suffix}.png"))
