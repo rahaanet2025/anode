@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
-"""Applies AnodE's changes to upstream files (tool/anode/patches.json): exact text replacements,
+"""Applies AnodE's changes to upstream files (tool/anode/patches*.json): exact text replacements,
 each of which must match once, so a merge from upstream that moved the text stops the build
 instead of building something half changed. Run twice, it changes nothing the second time.
 
-patches.json is a list of {"file", "old", "new"}, applied in order. Line ends are compared as LF
+Each patches*.json is a list of {"file", "old", "new"}, applied in order, the files in name order. Line ends are compared as LF
 and kept as the file has them (a Windows checkout has CRLF)."""
+import glob
 import json
 import os
 import sys
@@ -13,8 +14,10 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 
 
 def main():
-    with open(os.path.join(ROOT, "tool", "anode", "patches.json"), encoding="utf-8") as f:
-        patches = json.load(f)
+    patches = []
+    for name in sorted(glob.glob(os.path.join(ROOT, "tool", "anode", "patches*.json"))):
+        with open(name, encoding="utf-8") as f:
+            patches += json.load(f)
     texts, crlf = {}, {}
     for p in patches:
         name = p["file"]

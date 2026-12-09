@@ -1,0 +1,22 @@
+[
+ {
+  "file": "ios/Base.xcconfig",
+  "old": "BASE_BUNDLE_IDENTIFIER=apple.hiddify.com\n",
+  "new": "BASE_BUNDLE_IDENTIFIER=app.anode.client\n"
+ },
+ {
+  "file": "ios/Shared/FilePath.swift",
+  "old": "    static let groupName = \"group.\\(packageName)\"\n\n    private static let defaultSharedDirectory: URL! = FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: FilePath.groupName)\n\n    static let sharedDirectory = defaultSharedDirectory!\n",
+  "new": "    /// AnodE: the app group the app was signed with. A copy signed again for sideloading has the\n    /// signer's group, not group.<bundle id>, so the groups of its provisioning profile are tried too.\n    static let groupName: String = {\n        let preferred = \"group.\\(packageName)\"\n        let fileManager = FileManager.default\n        if fileManager.containerURL(forSecurityApplicationGroupIdentifier: preferred) != nil {\n            return preferred\n        }\n        for group in signedAppGroups() where fileManager.containerURL(forSecurityApplicationGroupIdentifier: group) != nil {\n            return group\n        }\n        return preferred\n    }()\n\n    /// The app groups of the provisioning profile in the bundle (embedded.mobileprovision).\n    private static func signedAppGroups() -> [String] {\n        guard let url = Bundle.main.url(forResource: \"embedded\", withExtension: \"mobileprovision\"),\n              let data = try? Data(contentsOf: url),\n              let start = data.range(of: Data(\"<?xml\".utf8)),\n              let end = data.range(of: Data(\"</plist>\".utf8), options: [], in: start.lowerBound..<data.endIndex),\n              let plist = (try? PropertyListSerialization.propertyList(from: data.subdata(in: start.lowerBound..<end.upperBound), options: [], format: nil)) as? [String: Any],\n              let entitlements = plist[\"Entitlements\"] as? [String: Any],\n              let groups = entitlements[\"com.apple.security.application-groups\"] as? [String]\n        else { return [] }\n        return groups\n    }\n\n    /// The group's folder. Signed without any group, the app's own folder instead, so that the app\n    /// still opens rather than stopping at launch (the VPN then can not share it).\n    static let sharedDirectory: URL = FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: groupName)\n        ?? URL(fileURLWithPath: NSHomeDirectory(), isDirectory: true)\n"
+ },
+ {
+  "file": "ios/Runner/VPN/VPNManager.swift",
+  "old": "import NetworkExtension\n\nenum VPNManagerAlertType",
+  "new": "import NetworkExtension\n\n/// AnodE: the bundle identifier of the packet tunnel in the app's PlugIns, which a copy signed again\n/// for sideloading may have renamed; the one it was built with is the fallback.\nprivate func packetTunnelBundleIdentifier() -> String {\n    let items = Bundle.main.builtInPlugInsURL.flatMap {\n        try? FileManager.default.contentsOfDirectory(at: $0, includingPropertiesForKeys: nil)\n    } ?? []\n    for item in items where item.pathExtension == \"appex\" {\n        guard let bundle = Bundle(url: item),\n              let info = bundle.infoDictionary?[\"NSExtension\"] as? [String: Any],\n              info[\"NSExtensionPointIdentifier\"] as? String == \"com.apple.networkextension.packet-tunnel\",\n              let identifier = bundle.bundleIdentifier\n        else { continue }\n        return identifier\n    }\n    return Bundle.main.baseBundleIdentifier + \".HiddifyPacketTunnel\"\n}\n\nenum VPNManagerAlertType"
+ },
+ {
+  "file": "ios/Runner/VPN/VPNManager.swift",
+  "old": "            `protocol`.providerBundleIdentifier = Bundle.main.baseBundleIdentifier + \".HiddifyPacketTunnel\"\n            `protocol`.serverAddress = \"localhost\"\n            newManager.protocolConfiguration = `protocol`\n            newManager.localizedDescription = \"Hiddify\"\n",
+  "new": "            `protocol`.providerBundleIdentifier = packetTunnelBundleIdentifier()\n            `protocol`.serverAddress = \"localhost\"\n            newManager.protocolConfiguration = `protocol`\n            newManager.localizedDescription = \"AnodE\"\n"
+ }
+]
