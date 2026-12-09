@@ -1,0 +1,499 @@
+# Parvaz: builds the app for every platform from one push.
+#
+#   codegen ─┬─ analyze
+#            ├─ android   (APKs)
+#            ├─ linux     (AppImage, deb, rpm; x64 and arm64)
+#            ├─ windows   (Setup.exe, portable zip)
+#            ├─ macos     (dmg, pkg; ad hoc signed)
+#            └─ ios       (unsigned IPA, for sideloading)
+#   openwrt               (LuCI app, any architecture)
+#   report  ── every job's log on the ci-logs branch (STATUS: one line per job)
+#   release ── on a v* tag: the GitHub release with every package
+#
+# Every job runs tool/parvaz/apply.sh first: the icons, the app's name and the patches over the
+# upstream tree. The upstream workflows (build.yml and the ones it calls) are left as they are
+# for merges; they run only when called.
+name: Parvaz
+
+on:
+  push:
+    branches: [dev, main]
+    tags: ['v*']
+    paths-ignore: ['**.md', 'docs/**']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: parvaz-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  # the released core (dependencies.properties: core.version), not the draft
+  CHANNEL: prod
+  FLUTTER_VERSION: 3.50.2
+
+jobs:
+  codegen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v6
+      - run: bash tool/parvaz/apply.sh
+      - uses: subosito/flutter-action@fd55f4c5af5b953cc57a2be44cb082c8f6635e8e # v2.21.0
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+      - name: Packages and generated code
+        run: bash tool/parvaz/log.sh codegen make common-prepare
+      - name: Pack the generated code
+        run: |
+          set -euo pipefail
+          git ls-files --others -- lib test > "$RUNNER_TEMP/generated-files.txt"
+          echo "$(wc -l < "$RUNNER_TEMP/generated-files.txt") generated files"
+          test -s "$RUNNER_TEMP/generated-files.txt"
+          tar -czf generated-code.tar.gz -T "$RUNNER_TEMP/generated-files.txt"
+      - uses: actions/upload-artifact@v6
+        with:
+          name: generated-code
+          path: generated-code.tar.gz
+          retention-days: 1
+          compression-level: 0
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: log-codegen
+          path: ${{ runner.temp }}/logs
+          retention-days: 3
+          if-no-files-found: ignore
+
+  analyze:
+    needs: codegen
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v6
+      - run: bash tool/parvaz/apply.sh
+      - uses: subosito/flutter-action@fd55f4c5af5b953cc57a2be44cb082c8f6635e8e # v2.21.0
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+      - uses: actions/download-artifact@v7
+        with:
+          name: generated-code
+          path: .generated-code
+      - run: tar -xzf .generated-code/generated-code.tar.gz && rm -rf .generated-code
+      - run: flutter pub get
+      - name: Analyze
+        run: bash tool/parvaz/log.sh analyze flutter analyze --no-fatal-infos --no-fatal-warnings
+      - name: Test the Parvaz code
+        run: bash tool/parvaz/log.sh analyze flutter test test/parvaz
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: log-analyze
+          path: ${{ runner.temp }}/logs
+          retention-days: 3
+          if-no-files-found: ignore
+
+  android:
+    needs: codegen
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    env:
+      HAS_KEY: ${{ secrets.ANDROID_SIGNING_KEY != '' }}
+    steps:
+      - uses: actions/checkout@v6
+      - name: Free disk space
+        run: sudo rm -rf /usr/share/dotnet /opt/ghc /opt/hostedtoolcache/CodeQL
+      - run: bash tool/parvaz/apply.sh
+      - uses: actions/setup-java@v5
+        with:
+          distribution: zulu
+          java-version: 21
+      - uses: android-actions/setup-android@9fc6c4e9069bf8d3d10b2204b1fb8f6ef7065407 # v3.2.2
+        with:
+          packages: platform-tools
+      - uses: subosito/flutter-action@fd55f4c5af5b953cc57a2be44cb082c8f6635e8e # v2.21.0
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+      - uses: actions/download-artifact@v7
+        with:
+          name: generated-code
+          path: .generated-code
+      - run: tar -xzf .generated-code/generated-code.tar.gz && rm -rf .generated-code
+      - name: Build tools, packages and core
+        run: |
+          bash tool/parvaz/log.sh android make android-apk-install-deps
+          echo "$HOME/.pub-cache/bin" >> "$GITHUB_PATH"
+          SKIP_CODEGEN=1 bash tool/parvaz/log.sh android make android-apk-prepare
+      - name: Signing key
+        if: env.HAS_KEY == 'true'
+        env:
+          SIGNING_KEY: ${{ secrets.ANDROID_SIGNING_KEY }}
+          STORE_PASSWORD: ${{ secrets.ANDROID_SIGNING_STORE_PASSWORD }}
+          KEY_PASSWORD: ${{ secrets.ANDROID_SIGNING_KEY_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.ANDROID_SIGNING_KEY_ALIAS }}
+        run: |
+          echo "$SIGNING_KEY" | base64 --decode > android/key.jks
+          printf '%s=%s\n' storeFile "$PWD/android/key.jks" storePassword "$STORE_PASSWORD" \
+            keyPassword "$KEY_PASSWORD" keyAlias "$KEY_ALIAS" > android/key.properties
+      - name: Build
+        run: |
+          mkdir -p ~/.gradle/init.d
+          cp .github/gradle/maven-central-mirror.init.gradle ~/.gradle/init.d/
+          export PATH="$HOME/.pub-cache/bin:$PATH"
+          for wait in 90 0; do
+            if bash tool/parvaz/log.sh android make android-apk-release; then exit 0; fi
+            [[ $wait == 0 ]] && exit 1
+            sleep "$wait"
+          done
+      - name: Collect
+        run: |
+          mkdir out
+          apk=build/app/outputs/flutter-apk
+          ls -la $apk
+          cp $apk/*arm64-v8a*.apk out/Parvaz-Android-arm64.apk || true
+          cp $apk/*armeabi-v7a*.apk out/Parvaz-Android-arm7.apk || true
+          cp $apk/*x86_64*.apk out/Parvaz-Android-x86_64.apk || true
+          cp $apk/app-release.apk out/Parvaz-Android-universal.apk || true
+          ls out/*.apk
+      - uses: actions/upload-artifact@v6
+        with:
+          name: pkg-android
+          path: out
+          retention-days: 7
+          compression-level: 0
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: log-android
+          path: ${{ runner.temp }}/logs
+          retention-days: 3
+          if-no-files-found: ignore
+
+  linux:
+    needs: codegen
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 75
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { arch: x64, platform: linux, runner: ubuntu-22.04 }
+          - { arch: arm64, platform: linux-arm64, runner: ubuntu-22.04-arm }
+    steps:
+      - uses: actions/checkout@v6
+      - run: bash tool/parvaz/apply.sh
+      - uses: subosito/flutter-action@fd55f4c5af5b953cc57a2be44cb082c8f6635e8e # v2.21.0
+        if: matrix.arch == 'x64'
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+      - uses: actions/download-artifact@v7
+        with:
+          name: generated-code
+          path: .generated-code
+      - run: tar -xzf .generated-code/generated-code.tar.gz && rm -rf .generated-code
+      - name: Build tools, packages and core
+        run: |
+          bash tool/parvaz/log.sh linux-${{ matrix.arch }} make ${{ matrix.platform }}-install-deps
+          echo "$HOME/.pub-cache/bin" >> "$GITHUB_PATH"
+          if [[ "${{ matrix.arch }}" == arm64 ]]; then echo "$HOME/develop/flutter/bin" >> "$GITHUB_PATH"; export PATH="$HOME/develop/flutter/bin:$PATH"; fi
+          export PATH="$HOME/.pub-cache/bin:$PATH"
+          SKIP_CODEGEN=1 bash tool/parvaz/log.sh linux-${{ matrix.arch }} make ${{ matrix.platform }}-prepare
+      - name: Build
+        run: bash tool/parvaz/log.sh linux-${{ matrix.arch }} make ${{ matrix.platform }}-release
+      - name: Collect
+        run: |
+          ls -R dist
+          mkdir out
+          mv dist/*/*.AppImage "out/Parvaz-Linux-${{ matrix.arch }}.AppImage"
+          mv dist/*/*.deb "out/Parvaz-Debian-${{ matrix.arch }}.deb"
+          mv dist/*/*.rpm "out/Parvaz-rpm-${{ matrix.arch }}.rpm" || true
+      - uses: actions/upload-artifact@v6
+        with:
+          name: pkg-linux-${{ matrix.arch }}
+          path: out
+          retention-days: 7
+          compression-level: 0
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: log-linux-${{ matrix.arch }}
+          path: ${{ runner.temp }}/logs
+          retention-days: 3
+          if-no-files-found: ignore
+
+  windows:
+    needs: codegen
+    runs-on: windows-latest
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v6
+      - run: bash tool/parvaz/apply.sh
+        shell: bash
+      - uses: subosito/flutter-action@fd55f4c5af5b953cc57a2be44cb082c8f6635e8e # v2.21.0
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+      - uses: actions/download-artifact@v7
+        with:
+          name: generated-code
+          path: .generated-code
+      - run: tar -xzf .generated-code/generated-code.tar.gz && rm -rf .generated-code
+        shell: bash
+      - name: Build tools, packages and core
+        shell: pwsh
+        env:
+          SKIP_CODEGEN: '1'
+        run: |
+          New-Item -ItemType Directory -Force "$env:RUNNER_TEMP\logs" | Out-Null
+          $log = "$env:RUNNER_TEMP\logs\windows.log"
+          make windows-install-deps 2>&1 | Tee-Object -FilePath $log -Append
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          make windows-prepare 2>&1 | Tee-Object -FilePath $log -Append
+          exit $LASTEXITCODE
+      - name: Build
+        shell: pwsh
+        run: |
+          $log = "$env:RUNNER_TEMP\logs\windows.log"
+          foreach ($target in 'windows-validate', 'windows-zip-release', 'windows-exe-release') {
+            "`n### make $target" | Out-File -FilePath $log -Append
+            make $target 2>&1 | Tee-Object -FilePath $log -Append
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          }
+      - name: Collect
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Path out -Force | Out-Null
+          Get-ChildItem -Path dist -Recurse | Select-Object FullName
+          $exe = Get-ChildItem -Path dist -Recurse -File -Filter *.exe | Select-Object -First 1
+          $zip = Get-ChildItem -Path dist -Recurse -File -Filter *.zip | Select-Object -First 1
+          if ($exe) { Move-Item $exe.FullName out\Parvaz-Windows-Setup-x64.exe }
+          if ($zip) { Move-Item $zip.FullName out\Parvaz-Windows-Portable-x64.zip }
+          Get-ChildItem out
+          if (-not $exe -and -not $zip) { exit 1 }
+      - uses: actions/upload-artifact@v6
+        with:
+          name: pkg-windows
+          path: out
+          retention-days: 7
+          compression-level: 0
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: log-windows
+          path: ${{ runner.temp }}/logs
+          retention-days: 3
+          if-no-files-found: ignore
+
+  macos:
+    needs: codegen
+    runs-on: macos-26
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v6
+      - run: bash tool/parvaz/apply.sh
+      - name: Xcode
+        run: |
+          ls -d /Applications/Xcode*.app
+          sudo xcode-select -s "$(ls -d /Applications/Xcode_*.app | sort -V | tail -1)"
+          xcodebuild -version
+      # no Developer ID: ad hoc signed, opened with a right click the first time
+      - name: Unsigned build settings
+        run: |
+          cp macos/Runner/Configs/Unsigned.xcconfig "$RUNNER_TEMP/unsigned.xcconfig"
+          echo "XCODE_XCCONFIG_FILE=$RUNNER_TEMP/unsigned.xcconfig" >> "$GITHUB_ENV"
+      - uses: subosito/flutter-action@fd55f4c5af5b953cc57a2be44cb082c8f6635e8e # v2.21.0
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+      - uses: actions/download-artifact@v7
+        with:
+          name: generated-code
+          path: .generated-code
+      - run: tar -xzf .generated-code/generated-code.tar.gz && rm -rf .generated-code
+      - name: Build tools, packages and core
+        run: |
+          bash tool/parvaz/log.sh macos make macos-install-deps
+          echo "$HOME/.pub-cache/bin" >> "$GITHUB_PATH"
+          export PATH="$HOME/.pub-cache/bin:$PATH"
+          SKIP_CODEGEN=1 bash tool/parvaz/log.sh macos make macos-prepare
+      - name: Build
+        run: bash tool/parvaz/log.sh macos make macos-release
+      - name: Collect
+        run: |
+          ls -R dist
+          mkdir out
+          mv dist/*/*.dmg out/Parvaz-MacOS.dmg
+          mv dist/*/*.pkg out/Parvaz-MacOS-Installer.pkg || true
+      - uses: actions/upload-artifact@v6
+        with:
+          name: pkg-macos
+          path: out
+          retention-days: 7
+          compression-level: 0
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: log-macos
+          path: ${{ runner.temp }}/logs
+          retention-days: 3
+          if-no-files-found: ignore
+
+  ios:
+    needs: codegen
+    runs-on: macos-26
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v6
+      - run: bash tool/parvaz/apply.sh
+      - name: Xcode
+        run: |
+          sudo xcode-select -s "$(ls -d /Applications/Xcode_*.app | sort -V | tail -1)"
+          xcodebuild -version
+      - uses: subosito/flutter-action@fd55f4c5af5b953cc57a2be44cb082c8f6635e8e # v2.21.0
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+      - uses: actions/download-artifact@v7
+        with:
+          name: generated-code
+          path: .generated-code
+      - run: tar -xzf .generated-code/generated-code.tar.gz && rm -rf .generated-code
+      - name: Packages, pods and core
+        run: |
+          SKIP_CODEGEN=1 bash tool/parvaz/log.sh ios make common-prepare ios-libs
+          cd ios && bash ../tool/parvaz/log.sh ios pod install --repo-update
+      - name: Build without signing
+        run: bash tool/parvaz/log.sh ios make ios-validate
+      # An IPA of the unsigned app: AltStore, Sideloadly, ESign, TrollStore or a signing service
+      # sign it for the device.
+      - name: Package the IPA
+        run: |
+          set -euo pipefail
+          app=build/ios/iphoneos/Runner.app
+          test -d "$app"
+          mkdir -p ipa/Payload out
+          cp -R "$app" ipa/Payload/
+          (cd ipa && zip -qry ../out/Parvaz-iOS-unsigned.ipa Payload)
+          ls -la out
+      - uses: actions/upload-artifact@v6
+        with:
+          name: pkg-ios
+          path: out
+          retention-days: 7
+          compression-level: 0
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: log-ios
+          path: ${{ runner.temp }}/logs
+          retention-days: 3
+          if-no-files-found: ignore
+
+  openwrt:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+      - name: Build the LuCI package
+        run: bash tool/parvaz/log.sh openwrt bash openwrt/build.sh out
+      - uses: actions/upload-artifact@v6
+        with:
+          name: pkg-openwrt
+          path: out
+          retention-days: 7
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: log-openwrt
+          path: ${{ runner.temp }}/logs
+          retention-days: 3
+          if-no-files-found: ignore
+
+  report:
+    if: always()
+    needs: [codegen, analyze, android, linux, windows, macos, ios, openwrt]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v7
+        continue-on-error: true
+        with:
+          pattern: log-*
+          path: logs
+          merge-multiple: true
+      - name: Publish the logs on ci-logs
+        env:
+          RESULTS: >-
+            codegen=${{ needs.codegen.result }}
+            analyze=${{ needs.analyze.result }}
+            android=${{ needs.android.result }}
+            linux=${{ needs.linux.result }}
+            windows=${{ needs.windows.result }}
+            macos=${{ needs.macos.result }}
+            ios=${{ needs.ios.result }}
+            openwrt=${{ needs.openwrt.result }}
+        run: |
+          set -euo pipefail
+          mkdir -p logs out
+          cd out
+          for f in ../logs/*.log; do
+            [[ -e "$f" ]] || continue
+            n=$(basename "$f" .log)
+            # the full log is often too big to read: its end and its errors
+            tail -n 250 "$f" > "$n.tail"
+            grep -nE '(error|Error|ERROR|FAILED|Exception|failed)' "$f" | head -n 300 > "$n.errors" || true
+            gzip -c "$f" > "$n.log.gz"
+          done
+          {
+            echo "commit ${GITHUB_SHA}"
+            echo "ref ${GITHUB_REF}"
+            echo "run ${GITHUB_RUN_ID}"
+            for r in $RESULTS; do echo "$r"; done
+          } > STATUS
+          cat STATUS
+          git init -q
+          git config user.name ci
+          git config user.email ci@localhost
+          git add -A
+          git commit -qm "logs of ${GITHUB_SHA::7}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" HEAD:refs/heads/ci-logs
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v') && !cancelled()
+    needs: [android, linux, windows, macos, ios, openwrt]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/download-artifact@v7
+        with:
+          pattern: pkg-*
+          path: out
+          merge-multiple: true
+      - name: Checksums
+        run: |
+          cd out
+          ls -la
+          sha256sum * > SHA256SUMS
+      - name: Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="${GITHUB_REF#refs/tags/}"
+          gh release view "$tag" >/dev/null 2>&1 || gh release create "$tag" --title "Parvaz ${tag#v}" --notes-file .github/parvaz-release.md
+          for f in out/*; do
+            for try in 1 2 3; do gh release upload "$tag" "$f" --clobber && break; sleep 10; done
+          done
