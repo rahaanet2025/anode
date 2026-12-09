@@ -1,0 +1,25 @@
+$ flutter analyze --no-fatal-infos --no-fatal-warnings
+Analyzing anode...                                              
+
+warning • Unused import: 'package:hiddify/features/home/widget/home_page.dart'. Try removing the import directive • lib/core/router/go_router/routing_config_notifier.dart:12:8 • unused_import
+warning • Unused import: 'package:hiddify/features/profile/overview/profiles_page.dart'. Try removing the import directive • lib/core/router/go_router/routing_config_notifier.dart:20:8 • unused_import
+   info • Sort directive sections alphabetically. Try sorting the directives • lib/core/router/go_router/routing_config_notifier.dart:33:1 • directives_ordering
+warning • The declaration '_uploadToHiddify' isn't referenced. Try removing the declaration of '_uploadToHiddify' • lib/features/crash_report/widget/crash_report_dialog.dart:232:16 • unused_element
+   info • Use an 'if' element to conditionally add elements. Try using an 'if' element rather than a conditional expression • lib/features/profile/config_editor/model/config_document.dart:28:63 • prefer_if_elements_to_conditional_expressions
+warning • Unused import: 'package:hiddify/core/router/go_router/helper/active_breakpoint_notifier.dart'. Try removing the import directive • lib/features/settings/overview/settings_page.dart:6:8 • unused_import
+   info • Unnecessary escape of '''. Try changing the outer quotes to '"' • test/features/settings/data/certificate_store_test.dart:19:8 • avoid_escaping_inner_quotes
+   info • Unnecessary escape of '''. Try changing the outer quotes to '"' • test/features/settings/data/certificate_store_test.dart:27:8 • avoid_escaping_inner_quotes
+
+8 issues found. (ran in 20.4s)
+exit 0
+$ flutter test test/anode
+
+::group::✅ Passing tests
+✅ lists the servers and leaves out groups, built-ins and hidden ones
+✅ reads the flag, the name and the protocol line
+✅ knows which servers a TCP ping can not reach
+✅ a config that is not JSON has no servers
+::endgroup::
+
+🎉 4 tests passed.
+exit 0

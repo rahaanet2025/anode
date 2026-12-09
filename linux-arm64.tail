@@ -1,0 +1,250 @@
+	libpangocairo-1.0.so.0 => /lib/aarch64-linux-gnu/libpangocairo-1.0.so.0 (0x0000ff5364e60000)
+	libpango-1.0.so.0 => /lib/aarch64-linux-gnu/libpango-1.0.so.0 (0x0000ff5364de0000)
+	libharfbuzz.so.0 => /lib/aarch64-linux-gnu/libharfbuzz.so.0 (0x0000ff5364d00000)
+	libatk-1.0.so.0 => /lib/aarch64-linux-gnu/libatk-1.0.so.0 (0x0000ff5364cc0000)
+	libcairo-gobject.so.2 => /lib/aarch64-linux-gnu/libcairo-gobject.so.2 (0x0000ff5364ca0000)
+	libcairo.so.2 => /lib/aarch64-linux-gnu/libcairo.so.2 (0x0000ff5364b70000)
+	libgdk_pixbuf-2.0.so.0 => /lib/aarch64-linux-gnu/libgdk_pixbuf-2.0.so.0 (0x0000ff5364b30000)
+	libgio-2.0.so.0 => /lib/aarch64-linux-gnu/libgio-2.0.so.0 (0x0000ff5364930000)
+	libgobject-2.0.so.0 => /lib/aarch64-linux-gnu/libgobject-2.0.so.0 (0x0000ff53648b0000)
+	libglib-2.0.so.0 => /lib/aarch64-linux-gnu/libglib-2.0.so.0 (0x0000ff5364760000)
+	libstdc++.so.6 => /lib/aarch64-linux-gnu/libstdc++.so.6 (0x0000ff5364530000)
+	libm.so.6 => /lib/aarch64-linux-gnu/libm.so.6 (0x0000ff5364490000)
+	libgcc_s.so.1 => /lib/aarch64-linux-gnu/libgcc_s.so.1 (0x0000ff5364460000)
+	libc.so.6 => /lib/aarch64-linux-gnu/libc.so.6 (0x0000ff53642b0000)
+	libdl.so.2 => /lib/aarch64-linux-gnu/libdl.so.2 (0x0000ff5364290000)
+	libepoxy.so.0 => /lib/aarch64-linux-gnu/libepoxy.so.0 (0x0000ff5364130000)
+	libwayland-client.so.0 => /lib/aarch64-linux-gnu/libwayland-client.so.0 (0x0000ff5364110000)
+	libwayland-egl.so.1 => /lib/aarch64-linux-gnu/libwayland-egl.so.1 (0x0000ff53640f0000)
+	libfontconfig.so.1 => /lib/aarch64-linux-gnu/libfontconfig.so.1 (0x0000ff5364090000)
+	libpthread.so.0 => /lib/aarch64-linux-gnu/libpthread.so.0 (0x0000ff5364070000)
+	/lib/ld-linux-aarch64.so.1 (0x0000ff53667e0000)
+	libgmodule-2.0.so.0 => /lib/aarch64-linux-gnu/libgmodule-2.0.so.0 (0x0000ff5364050000)
+	libX11.so.6 => /lib/aarch64-linux-gnu/libX11.so.6 (0x0000ff5363f00000)
+	libXi.so.6 => /lib/aarch64-linux-gnu/libXi.so.6 (0x0000ff5363ed0000)
+	libXfixes.so.3 => /lib/aarch64-linux-gnu/libXfixes.so.3 (0x0000ff5363eb0000)
+	libatk-bridge-2.0.so.0 => /lib/aarch64-linux-gnu/libatk-bridge-2.0.so.0 (0x0000ff5363e60000)
+	libfribidi.so.0 => /lib/aarch64-linux-gnu/libfribidi.so.0 (0x0000ff5363e30000)
+	libpangoft2-1.0.so.0 => /lib/aarch64-linux-gnu/libpangoft2-1.0.so.0 (0x0000ff5363e00000)
+	libXinerama.so.1 => /lib/aarch64-linux-gnu/libXinerama.so.1 (0x0000ff5363de0000)
+	libXrandr.so.2 => /lib/aarch64-linux-gnu/libXrandr.so.2 (0x0000ff5363dc0000)
+	libXcursor.so.1 => /lib/aarch64-linux-gnu/libXcursor.so.1 (0x0000ff5363da0000)
+	libXcomposite.so.1 => /lib/aarch64-linux-gnu/libXcomposite.so.1 (0x0000ff5363d80000)
+	libXdamage.so.1 => /lib/aarch64-linux-gnu/libXdamage.so.1 (0x0000ff5363d60000)
+	libxkbcommon.so.0 => /lib/aarch64-linux-gnu/libxkbcommon.so.0 (0x0000ff5363d00000)
+	libwayland-cursor.so.0 => /lib/aarch64-linux-gnu/libwayland-cursor.so.0 (0x0000ff5363ce0000)
+	libXext.so.6 => /lib/aarch64-linux-gnu/libXext.so.6 (0x0000ff5363cb0000)
+	libthai.so.0 => /lib/aarch64-linux-gnu/libthai.so.0 (0x0000ff5363c90000)
+	libfreetype.so.6 => /lib/aarch64-linux-gnu/libfreetype.so.6 (0x0000ff5363bc0000)
+	libgraphite2.so.3 => /lib/aarch64-linux-gnu/libgraphite2.so.3 (0x0000ff5363b90000)
+	libpixman-1.so.0 => /lib/aarch64-linux-gnu/libpixman-1.so.0 (0x0000ff5363b10000)
+	libpng16.so.16 => /lib/aarch64-linux-gnu/libpng16.so.16 (0x0000ff5363ac0000)
+	libxcb-shm.so.0 => /lib/aarch64-linux-gnu/libxcb-shm.so.0 (0x0000ff5363aa0000)
+	libxcb.so.1 => /lib/aarch64-linux-gnu/libxcb.so.1 (0x0000ff5363a60000)
+	libxcb-render.so.0 => /lib/aarch64-linux-gnu/libxcb-render.so.0 (0x0000ff5363a40000)
+	libXrender.so.1 => /lib/aarch64-linux-gnu/libXrender.so.1 (0x0000ff5363a20000)
+	libz.so.1 => /lib/aarch64-linux-gnu/libz.so.1 (0x0000ff53639f0000)
+	libjpeg.so.8 => /lib/aarch64-linux-gnu/libjpeg.so.8 (0x0000ff5363990000)
+	libmount.so.1 => /lib/aarch64-linux-gnu/libmount.so.1 (0x0000ff5363930000)
+	libselinux.so.1 => /lib/aarch64-linux-gnu/libselinux.so.1 (0x0000ff53638f0000)
+	libffi.so.8 => /lib/aarch64-linux-gnu/libffi.so.8 (0x0000ff53638d0000)
+	libpcre.so.3 => /lib/aarch64-linux-gnu/libpcre.so.3 (0x0000ff5363850000)
+	libexpat.so.1 => /lib/aarch64-linux-gnu/libexpat.so.1 (0x0000ff5363810000)
+	libuuid.so.1 => /lib/aarch64-linux-gnu/libuuid.so.1 (0x0000ff53637f0000)
+	libdbus-1.so.3 => /lib/aarch64-linux-gnu/libdbus-1.so.3 (0x0000ff5363790000)
+	libatspi.so.0 => /lib/aarch64-linux-gnu/libatspi.so.0 (0x0000ff5363740000)
+	libdatrie.so.1 => /lib/aarch64-linux-gnu/libdatrie.so.1 (0x0000ff5363720000)
+	libbrotlidec.so.1 => /lib/aarch64-linux-gnu/libbrotlidec.so.1 (0x0000ff5363700000)
+	libXau.so.6 => /lib/aarch64-linux-gnu/libXau.so.6 (0x0000ff53636e0000)
+	libXdmcp.so.6 => /lib/aarch64-linux-gnu/libXdmcp.so.6 (0x0000ff53636c0000)
+	libblkid.so.1 => /lib/aarch64-linux-gnu/libblkid.so.1 (0x0000ff5363670000)
+	libpcre2-8.so.0 => /lib/aarch64-linux-gnu/libpcre2-8.so.0 (0x0000ff53635d0000)
+	libsystemd.so.0 => /lib/aarch64-linux-gnu/libsystemd.so.0 (0x0000ff53634f0000)
+	libbrotlicommon.so.1 => /lib/aarch64-linux-gnu/libbrotlicommon.so.1 (0x0000ff53634b0000)
+	libbsd.so.0 => /lib/aarch64-linux-gnu/libbsd.so.0 (0x0000ff5363480000)
+	liblzma.so.5 => /lib/aarch64-linux-gnu/liblzma.so.5 (0x0000ff5363440000)
+	libzstd.so.1 => /lib/aarch64-linux-gnu/libzstd.so.1 (0x0000ff5363370000)
+	liblz4.so.1 => /lib/aarch64-linux-gnu/liblz4.so.1 (0x0000ff5363340000)
+	libcap.so.2 => /lib/aarch64-linux-gnu/libcap.so.2 (0x0000ff5363320000)
+	libgcrypt.so.20 => /lib/aarch64-linux-gnu/libgcrypt.so.20 (0x0000ff5363230000)
+	libmd.so.0 => /lib/aarch64-linux-gnu/libmd.so.0 (0x0000ff5363210000)
+	libgpg-error.so.0 => /lib/aarch64-linux-gnu/libgpg-error.so.0 (0x0000ff53631d0000)
+$ cp /lib/aarch64-linux-gnu/libresolv.so.2 /lib/aarch64-linux-gnu/librt.so.1 dist/6.0.1+60001/hiddify-6.0.1+60001-linux_appimage/hiddify.AppDir/usr/lib
+$ cp /lib/aarch64-linux-gnu/libgcc_s.so.1 /lib/aarch64-linux-gnu/libstdc++.so.6 dist/6.0.1+60001/hiddify-6.0.1+60001-linux_appimage/hiddify.AppDir/usr/lib
+$ cp /lib/aarch64-linux-gnu/libgcc_s.so.1 /lib/aarch64-linux-gnu/libstdc++.so.6 dist/6.0.1+60001/hiddify-6.0.1+60001-linux_appimage/hiddify.AppDir/usr/lib
+$ cp /lib/aarch64-linux-gnu/libgcc_s.so.1 /lib/aarch64-linux-gnu/libstdc++.so.6 dist/6.0.1+60001/hiddify-6.0.1+60001-linux_appimage/hiddify.AppDir/usr/lib
+	linux-vdso.so.1 (0x0000ff7768ad9000)
+	libflutter_linux_gtk.so => /home/runner/work/anode/anode/linux/flutter/ephemeral/libflutter_linux_gtk.so (0x0000ff7767ab0000)
+	libgtk-3.so.0 => /lib/aarch64-linux-gnu/libgtk-3.so.0 (0x0000ff7767260000)
+	libgdk-3.so.0 => /lib/aarch64-linux-gnu/libgdk-3.so.0 (0x0000ff7767140000)
+	libpangocairo-1.0.so.0 => /lib/aarch64-linux-gnu/libpangocairo-1.0.so.0 (0x0000ff7767120000)
+	libpango-1.0.so.0 => /lib/aarch64-linux-gnu/libpango-1.0.so.0 (0x0000ff77670a0000)
+	libharfbuzz.so.0 => /lib/aarch64-linux-gnu/libharfbuzz.so.0 (0x0000ff7766fc0000)
+	libatk-1.0.so.0 => /lib/aarch64-linux-gnu/libatk-1.0.so.0 (0x0000ff7766f80000)
+	libcairo-gobject.so.2 => /lib/aarch64-linux-gnu/libcairo-gobject.so.2 (0x0000ff7766f60000)
+	libcairo.so.2 => /lib/aarch64-linux-gnu/libcairo.so.2 (0x0000ff7766e30000)
+	libgdk_pixbuf-2.0.so.0 => /lib/aarch64-linux-gnu/libgdk_pixbuf-2.0.so.0 (0x0000ff7766df0000)
+	libgio-2.0.so.0 => /lib/aarch64-linux-gnu/libgio-2.0.so.0 (0x0000ff7766bf0000)
+	libgobject-2.0.so.0 => /lib/aarch64-linux-gnu/libgobject-2.0.so.0 (0x0000ff7766b70000)
+	libglib-2.0.so.0 => /lib/aarch64-linux-gnu/libglib-2.0.so.0 (0x0000ff7766a20000)
+	libstdc++.so.6 => /lib/aarch64-linux-gnu/libstdc++.so.6 (0x0000ff77667f0000)
+	libm.so.6 => /lib/aarch64-linux-gnu/libm.so.6 (0x0000ff7766750000)
+	libgcc_s.so.1 => /lib/aarch64-linux-gnu/libgcc_s.so.1 (0x0000ff7766720000)
+	libc.so.6 => /lib/aarch64-linux-gnu/libc.so.6 (0x0000ff7766570000)
+	libdl.so.2 => /lib/aarch64-linux-gnu/libdl.so.2 (0x0000ff7766550000)
+	libepoxy.so.0 => /lib/aarch64-linux-gnu/libepoxy.so.0 (0x0000ff77663f0000)
+	libwayland-client.so.0 => /lib/aarch64-linux-gnu/libwayland-client.so.0 (0x0000ff77663d0000)
+	libwayland-egl.so.1 => /lib/aarch64-linux-gnu/libwayland-egl.so.1 (0x0000ff77663b0000)
+	libfontconfig.so.1 => /lib/aarch64-linux-gnu/libfontconfig.so.1 (0x0000ff7766350000)
+	libpthread.so.0 => /lib/aarch64-linux-gnu/libpthread.so.0 (0x0000ff7766330000)
+	/lib/ld-linux-aarch64.so.1 (0x0000ff7768aa0000)
+	libgmodule-2.0.so.0 => /lib/aarch64-linux-gnu/libgmodule-2.0.so.0 (0x0000ff7766310000)
+	libX11.so.6 => /lib/aarch64-linux-gnu/libX11.so.6 (0x0000ff77661c0000)
+	libXi.so.6 => /lib/aarch64-linux-gnu/libXi.so.6 (0x0000ff7766190000)
+	libXfixes.so.3 => /lib/aarch64-linux-gnu/libXfixes.so.3 (0x0000ff7766170000)
+	libatk-bridge-2.0.so.0 => /lib/aarch64-linux-gnu/libatk-bridge-2.0.so.0 (0x0000ff7766120000)
+	libfribidi.so.0 => /lib/aarch64-linux-gnu/libfribidi.so.0 (0x0000ff77660f0000)
+	libpangoft2-1.0.so.0 => /lib/aarch64-linux-gnu/libpangoft2-1.0.so.0 (0x0000ff77660c0000)
+	libXinerama.so.1 => /lib/aarch64-linux-gnu/libXinerama.so.1 (0x0000ff77660a0000)
+	libXrandr.so.2 => /lib/aarch64-linux-gnu/libXrandr.so.2 (0x0000ff7766080000)
+	libXcursor.so.1 => /lib/aarch64-linux-gnu/libXcursor.so.1 (0x0000ff7766060000)
+	libXcomposite.so.1 => /lib/aarch64-linux-gnu/libXcomposite.so.1 (0x0000ff7766040000)
+	libXdamage.so.1 => /lib/aarch64-linux-gnu/libXdamage.so.1 (0x0000ff7766020000)
+	libxkbcommon.so.0 => /lib/aarch64-linux-gnu/libxkbcommon.so.0 (0x0000ff7765fc0000)
+	libwayland-cursor.so.0 => /lib/aarch64-linux-gnu/libwayland-cursor.so.0 (0x0000ff7765fa0000)
+	libXext.so.6 => /lib/aarch64-linux-gnu/libXext.so.6 (0x0000ff7765f70000)
+	libthai.so.0 => /lib/aarch64-linux-gnu/libthai.so.0 (0x0000ff7765f50000)
+	libfreetype.so.6 => /lib/aarch64-linux-gnu/libfreetype.so.6 (0x0000ff7765e80000)
+	libgraphite2.so.3 => /lib/aarch64-linux-gnu/libgraphite2.so.3 (0x0000ff7765e50000)
+	libpixman-1.so.0 => /lib/aarch64-linux-gnu/libpixman-1.so.0 (0x0000ff7765dd0000)
+	libpng16.so.16 => /lib/aarch64-linux-gnu/libpng16.so.16 (0x0000ff7765d80000)
+	libxcb-shm.so.0 => /lib/aarch64-linux-gnu/libxcb-shm.so.0 (0x0000ff7765d60000)
+	libxcb.so.1 => /lib/aarch64-linux-gnu/libxcb.so.1 (0x0000ff7765d20000)
+	libxcb-render.so.0 => /lib/aarch64-linux-gnu/libxcb-render.so.0 (0x0000ff7765d00000)
+	libXrender.so.1 => /lib/aarch64-linux-gnu/libXrender.so.1 (0x0000ff7765ce0000)
+	libz.so.1 => /lib/aarch64-linux-gnu/libz.so.1 (0x0000ff7765cb0000)
+	libjpeg.so.8 => /lib/aarch64-linux-gnu/libjpeg.so.8 (0x0000ff7765c50000)
+	libmount.so.1 => /lib/aarch64-linux-gnu/libmount.so.1 (0x0000ff7765bf0000)
+	libselinux.so.1 => /lib/aarch64-linux-gnu/libselinux.so.1 (0x0000ff7765bb0000)
+	libffi.so.8 => /lib/aarch64-linux-gnu/libffi.so.8 (0x0000ff7765b90000)
+	libpcre.so.3 => /lib/aarch64-linux-gnu/libpcre.so.3 (0x0000ff7765b10000)
+	libexpat.so.1 => /lib/aarch64-linux-gnu/libexpat.so.1 (0x0000ff7765ad0000)
+	libuuid.so.1 => /lib/aarch64-linux-gnu/libuuid.so.1 (0x0000ff7765ab0000)
+	libdbus-1.so.3 => /lib/aarch64-linux-gnu/libdbus-1.so.3 (0x0000ff7765a50000)
+	libatspi.so.0 => /lib/aarch64-linux-gnu/libatspi.so.0 (0x0000ff7765a00000)
+	libdatrie.so.1 => /lib/aarch64-linux-gnu/libdatrie.so.1 (0x0000ff77659e0000)
+	libbrotlidec.so.1 => /lib/aarch64-linux-gnu/libbrotlidec.so.1 (0x0000ff77659c0000)
+	libXau.so.6 => /lib/aarch64-linux-gnu/libXau.so.6 (0x0000ff77659a0000)
+	libXdmcp.so.6 => /lib/aarch64-linux-gnu/libXdmcp.so.6 (0x0000ff7765980000)
+	libblkid.so.1 => /lib/aarch64-linux-gnu/libblkid.so.1 (0x0000ff7765930000)
+	libpcre2-8.so.0 => /lib/aarch64-linux-gnu/libpcre2-8.so.0 (0x0000ff7765890000)
+	libsystemd.so.0 => /lib/aarch64-linux-gnu/libsystemd.so.0 (0x0000ff77657b0000)
+	libbrotlicommon.so.1 => /lib/aarch64-linux-gnu/libbrotlicommon.so.1 (0x0000ff7765770000)
+	libbsd.so.0 => /lib/aarch64-linux-gnu/libbsd.so.0 (0x0000ff7765740000)
+	liblzma.so.5 => /lib/aarch64-linux-gnu/liblzma.so.5 (0x0000ff7765700000)
+	libzstd.so.1 => /lib/aarch64-linux-gnu/libzstd.so.1 (0x0000ff7765630000)
+	liblz4.so.1 => /lib/aarch64-linux-gnu/liblz4.so.1 (0x0000ff7765600000)
+	libcap.so.2 => /lib/aarch64-linux-gnu/libcap.so.2 (0x0000ff77655e0000)
+	libgcrypt.so.20 => /lib/aarch64-linux-gnu/libgcrypt.so.20 (0x0000ff77654f0000)
+	libmd.so.0 => /lib/aarch64-linux-gnu/libmd.so.0 (0x0000ff77654d0000)
+	libgpg-error.so.0 => /lib/aarch64-linux-gnu/libgpg-error.so.0 (0x0000ff7765490000)
+$ cp /lib/aarch64-linux-gnu/libgcc_s.so.1 /lib/aarch64-linux-gnu/libstdc++.so.6 dist/6.0.1+60001/hiddify-6.0.1+60001-linux_appimage/hiddify.AppDir/usr/lib
+$ cp /lib/aarch64-linux-gnu/libgcc_s.so.1 /lib/aarch64-linux-gnu/libstdc++.so.6 dist/6.0.1+60001/hiddify-6.0.1+60001-linux_appimage/hiddify.AppDir/usr/lib
+	linux-vdso.so.1 (0x0000ffdf5f8c9000)
+	libjvm.so => /usr/lib/jvm/temurin-11-jdk-arm64/lib/server/libjvm.so (0x0000ffdf5e8e0000)
+	libc.so.6 => /lib/aarch64-linux-gnu/libc.so.6 (0x0000ffdf5e730000)
+	libdl.so.2 => /lib/aarch64-linux-gnu/libdl.so.2 (0x0000ffdf5e710000)
+	libpthread.so.0 => /lib/aarch64-linux-gnu/libpthread.so.0 (0x0000ffdf5e6f0000)
+	libm.so.6 => /lib/aarch64-linux-gnu/libm.so.6 (0x0000ffdf5e650000)
+	/lib/ld-linux-aarch64.so.1 (0x0000ffdf5f890000)
+$ cp /usr/lib/jvm/temurin-11-jdk-arm64/lib/server/libjvm.so dist/6.0.1+60001/hiddify-6.0.1+60001-linux_appimage/hiddify.AppDir/usr/lib
+$ appimagetool --no-appstream dist/6.0.1+60001/hiddify-6.0.1+60001-linux_appimage/hiddify.AppDir dist/6.0.1+60001/hiddify-6.0.1+60001-linux.AppImage
+appimagetool, continuous build (git version 11d54c9), build 370 built on 2026-11-06 00:47:05 UTC
+Using architecture aarch64
+Creating .DirIcon symlink based on information from desktop file
+Generating squashfs...
+/home/runner/work/anode/anode/dist/6.0.1+60001/hiddify-6.0.1+60001-linux_appimage/hiddify.AppDir should be packaged as dist/6.0.1+60001/hiddify-6.0.1+60001-linux.AppImage
+Downloading runtime file from https://github.com/AppImage/type2-runtime/releases/download/continuous/runtime-aarch64
+Downloaded runtime binary of size 936456
+Parallel mksquashfs: Using 4 processors
+Creating 4.0 filesystem on dist/6.0.1+60001/hiddify-6.0.1+60001-linux.AppImage, block size 131072.
+[=============================================================-] 1565/1565 100%
+
+Exportable Squashfs 4.0 filesystem, zstd compressed, data block size 131072
+	compressed data, compressed metadata, compressed fragments,
+	compressed xattrs, compressed ids
+	duplicates are removed
+Filesystem size 64029.31 Kbytes (62.53 Mbytes)
+	33.01% of uncompressed filesystem size (193958.12 Kbytes)
+Inode table size 4903 bytes (4.79 Kbytes)
+	52.79% of uncompressed inode table size (9287 bytes)
+Directory table size 1318 bytes (1.29 Kbytes)
+	51.48% of uncompressed directory table size (2560 bytes)
+Number of duplicate files found 7
+Number of inodes 101
+Number of files 73
+Number of fragments 17
+Number of symbolic links 1
+Number of device nodes 0
+Number of fifo nodes 0
+Number of socket nodes 0
+Number of directories 27
+Number of hard-links 0
+Number of ids (unique uids + gids) 1
+Number of uids 1
+	root (0)
+Number of gids 1
+	root (0)
+Embedding ELF...
+Marking the AppImage as executable...
+Embedding MD5 digest
+Success
+
+Please consider submitting your AppImage to appimage.github.io, the crowd-sourced
+central directory of available AppImages, by opening a pull request
+at https://github.com/AppImage/appimage.github.io
+{
+  "config": {
+    "isInstaller": false,
+    "buildMode": "release",
+    "buildOutputDirectory": "build/linux/arm64/release/bundle",
+    "buildOutputFiles": [],
+    "platform": "linux",
+    "packageFormat": "AppImage",
+    "outputDirectory": "dist/",
+    "appName": "hiddify",
+    "appVersion": "6.0.1+60001",
+    "appBuildName": "6.0.1",
+    "appBuildNumber": "60001"
+  },
+  "artifacts": [
+    {
+      "type": "file",
+      "path": "dist/6.0.1+60001/hiddify-6.0.1+60001-linux.AppImage"
+    }
+  ]
+}
+Successfully packaged dist/6.0.1+60001/hiddify-6.0.1+60001-linux.AppImage
+-e [1;33mPost-processing AppImage[0m
+bash linux/packaging/appimage/repackage.sh dist
+Extracting hiddify-6.0.1+60001-linux.AppImage
+Replacing AppRun
+Rebuilding AppImage
+appimagetool, continuous build (git version 11d54c9), build 370 built on 2026-11-06 00:47:05 UTC
+Using architecture aarch64
+Creating .DirIcon symlink based on information from desktop file
+Generating squashfs...
+Downloading runtime file from https://github.com/AppImage/type2-runtime/releases/download/continuous/runtime-aarch64
+Downloaded runtime binary of size 936456
+Embedding ELF...
+Marking the AppImage as executable...
+Embedding MD5 digest
+Success
+
+Please consider submitting your AppImage to appimage.github.io, the crowd-sourced
+central directory of available AppImages, by opening a pull request
+at https://github.com/AppImage/appimage.github.io
+Creating portable package
+AppImage and portable archive created in /home/runner/work/anode/anode/dist/6.0.1+60001
+-e [1;92mSuccessful[0m
+exit 0

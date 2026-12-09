@@ -1,0 +1,2 @@
+138:curl -fL --retry 5 --retry-delay 5 --retry-all-errors https://github.com/hiddify/hiddify-core/releases/download/v6.0.0/hiddify-lib-ios.tar.gz | tar xz -C "ios/Frameworks"
+164:This will become an error in a future version of Flutter. Please contact the plugin maintainers to request Swift Package Manager adoption.

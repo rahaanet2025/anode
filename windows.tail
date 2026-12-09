@@ -1,0 +1,250 @@
+  ]
+}
+Successfully packaged dist/6.0.1+60001/hiddify-6.0.1+60001-windows.zip
+[1;33mPost-processing Windows portable[0m
+[1;34mExtracting and Repacking...[0m
+[1;92mSuccessful[0m
+
+### make windows-exe-release
+fastforge package \
+  --platform windows \
+  --targets exe \
+  --skip-clean \
+  --build-target=lib/main_prod.dart \
+  --build-dart-define=sentry_dsn= --build-dart-define=commit=214c37f \
+  
+
+
+⠋ Checking for updates...
+⠙ Checking for updates...
+⠹ Checking for updates...
+⠸ Checking for updates...
+                                 
+🎉 You are using the latest version [1m(0.6.14)[0m
+Packaging hiddify 6.0.1+60001 as exe:
+$ C:\hostedtoolcache\windows\flutter\stable-3.50.2-x64\bin\flutter build windows --target lib/main_prod.dart --dart-define sentry_dsn= --dart-define commit=214c37f --build-name 6.0.1 --build-number 60001
+Building Windows application...                                   112.7s
+√ Built build\windows\x64\runner\Release\Hiddify.exe
+{
+  "config": {
+    "mode": "release",
+    "arguments": {
+      "target": "lib/main_prod.dart",
+      "dart-define": {
+        "sentry_dsn": "",
+        "commit": "214c37f"
+      }
+    }
+  },
+  "outputDirectory": "build/windows/x64/runner/Release",
+  "duration": 114735,
+  "outputFiles": []
+}
+Successfully built Directory: 'build/windows/x64/runner/Release' in 114s
+[fastforge] Language file not found, skipping locale "zh": C:\Program Files (x86)\Inno Setup 6\Languages\ChineseSimplified.isl
+$ C:\Program Files (x86)\Inno Setup 6\ISCC.exe dist/6.0.1+60001/hiddify-6.0.1+60001-windows-setup_exe.iss
+Inno Setup 6 Command-Line Compiler
+Copyright (C) 1997-2026 Jordan Russell. All rights reserved.
+Portions Copyright (C) 2000-2026 Martijn Laan. All rights reserved.
+Portions Copyright (C) 2001-2004 Alex Yackimoff. All rights reserved.
+https://www.innosetup.com
+
+Compiler engine version: Inno Setup 6.7.1
+Non-commercial use only
+
+Preprocessing
+   Reading file: C:\Program Files (x86)\Inno Setup 6\ISPPBuiltins.iss
+Parsing [Setup] section, line 2
+Parsing [Setup] section, line 3
+Parsing [Setup] section, line 4
+Parsing [Setup] section, line 5
+Parsing [Setup] section, line 6
+Parsing [Setup] section, line 7
+Parsing [Setup] section, line 8
+Parsing [Setup] section, line 9
+Parsing [Setup] section, line 10
+Parsing [Setup] section, line 11
+Parsing [Setup] section, line 12
+Parsing [Setup] section, line 13
+Parsing [Setup] section, line 15
+Parsing [Setup] section, line 16
+Parsing [Setup] section, line 17
+Parsing [Setup] section, line 18
+Parsing [Setup] section, line 19
+Parsing [Setup] section, line 20
+Parsing [Setup] section, line 22
+Parsing [Setup] section, line 25
+Parsing [Setup] section, line 26
+Parsing [Setup] section, line 27
+Parsing [Setup] section, line 28
+Parsing [Setup] section, line 29
+Parsing [Setup] section, line 30
+Parsing [Setup] section, line 33
+Parsing [Setup] section, line 34
+Reading file (WizardImageFile)
+Reading file (WizardSmallImageFile)
+Preparing Setup program executable
+   Verification successful
+   Updating icons (Setup.e32)
+   Updating version info (Setup.e32)
+Determining language code pages
+Parsing [Languages] section, line 59
+   Reading file: C:\Program Files (x86)\Inno Setup 6\Default.isl
+Parsing [Languages] section, line 88
+   Reading file: C:\Program Files (x86)\Inno Setup 6\Languages\Arabic.isl
+Parsing [Languages] section, line 139
+   Reading file: C:\Program Files (x86)\Inno Setup 6\Languages\Spanish.isl
+Parsing [Languages] section, line 145
+   Reading file: D:\a\anode\anode\windows\packaging\exe\languages\Farsi.isl
+Parsing [Languages] section, line 183
+   Reading file: C:\Program Files (x86)\Inno Setup 6\Languages\French.isl
+Parsing [Languages] section, line 219
+   Reading file: C:\Program Files (x86)\Inno Setup 6\Languages\Portuguese.isl
+Parsing [Languages] section, line 248
+   Reading file: C:\Program Files (x86)\Inno Setup 6\Languages\Russian.isl
+Parsing [Languages] section, line 280
+   Reading file: C:\Program Files (x86)\Inno Setup 6\Languages\Turkish.isl
+   Messages in script file
+Reading default messages from Default.isl
+Parsing [Languages] section, line 59
+   Reading file: C:\Program Files (x86)\Inno Setup 6\Default.isl
+Parsing [Languages] section, line 88
+   Reading file: C:\Program Files (x86)\Inno Setup 6\Languages\Arabic.isl
+Parsing [Languages] section, line 139
+   Reading file: C:\Program Files (x86)\Inno Setup 6\Languages\Spanish.isl
+Parsing [Languages] section, line 145
+   Reading file: D:\a\anode\anode\windows\packaging\exe\languages\Farsi.isl
+Parsing [Languages] section, line 183
+   Reading file: C:\Program Files (x86)\Inno Setup 6\Languages\French.isl
+Parsing [Languages] section, line 219
+   Reading file: C:\Program Files (x86)\Inno Setup 6\Languages\Portuguese.isl
+Parsing [Languages] section, line 248
+   Reading file: C:\Program Files (x86)\Inno Setup 6\Languages\Russian.isl
+Parsing [Languages] section, line 280
+   Reading file: C:\Program Files (x86)\Inno Setup 6\Languages\Turkish.isl
+Parsing [LangOptions], [Messages], and [CustomMessages] sections
+   Messages in script file
+Reading [Code] section
+Parsing [Tasks] section, line 285
+Parsing [Tasks] section, line 286
+Parsing [Icons] section, line 298
+Parsing [Icons] section, line 299
+Parsing [Icons] section, line 302
+Parsing [Registry] section, line 309
+Parsing [Registry] section, line 310
+Parsing [InstallDelete] section, line 289
+Parsing [InstallDelete] section, line 291
+Parsing [UninstallDelete] section, line 326
+Parsing [Run] section, line 316
+Parsing [UninstallRun] section, line 322
+Parsing [UninstallRun] section, line 323
+Parsing [Files] section, line 294
+Compiling [Code] section
+Creating setup files
+   Verification successful
+   Updating icons (Setup.exe)
+   Compressing: D:\a\anode\anode\dist\6.0.1+60001\hiddify-6.0.1+60001-windows-setup_exe\app_links_plugin.dll
+   Compressing: D:\a\anode\anode\dist\6.0.1+60001\hiddify-6.0.1+60001-windows-setup_exe\battery_plus_plugin.dll
+   Compressing: D:\a\anode\anode\dist\6.0.1+60001\hiddify-6.0.1+60001-windows-setup_exe\dartjni.dll
+   Compressing: D:\a\anode\anode\dist\6.0.1+60001\hiddify-6.0.1+60001-windows-setup_exe\dynamic_color_plugin.dll
+   Compressing: D:\a\anode\anode\dist\6.0.1+60001\hiddify-6.0.1+60001-windows-setup_exe\flutter_windows.dll
+   Compressing: D:\a\anode\anode\dist\6.0.1+60001\hiddify-6.0.1+60001-windows-setup_exe\hiddify-core.dll
+   Compressing: D:\a\anode\anode\dist\6.0.1+60001\hiddify-6.0.1+60001-windows-setup_exe\Hiddify.exe
+   Compressing: D:\a\anode\anode\dist\6.0.1+60001\hiddify-6.0.1+60001-windows-setup_exe\HiddifyAdmin.exe
+   Compressing: D:\a\anode\anode\dist\6.0.1+60001\hiddify-6.0.1+60001-windows-setup_exe\HiddifyCore.exe
+   Compressing: D:\a\anode\anode\dist\6.0.1+60001\hiddify-6.0.1+60001-windows-setup_exe\HiddifyCoreEngine.exe
+   Compressing: D:\a\anode\anode\dist\6.0.1+60001\hiddify-6.0.1+60001-windows-setup_exe\libcronet.dll
+   Compressing: D:\a\anode\anode\dist\6.0.1+60001\hiddify-6.0.1+60001-windows-setup_exe\msvcp140.dll
+   Compressing: D:\a\anode\anode\dist\6.0.1+60001\hiddify-6.0.1+60001-windows-setup_exe\screen_retriever_windows_plugin.dll
+   Compressing: D:\a\anode\anode\dist\6.0.1+60001\hiddify-6.0.1+60001-windows-setup_exe\share_plus_plugin.dll
+   Compressing: D:\a\anode\anode\dist\6.0.1+60001\hiddify-6.0.1+60001-windows-setup_exe\sqlite3.dll
+   Compressing: D:\a\anode\anode\dist\6.0.1+60001\hiddify-6.0.1+60001-windows-setup_exe\tray_manager_plugin.dll
+   Compressing: D:\a\anode\anode\dist\6.0.1+60001\hiddify-6.0.1+60001-windows-setup_exe\url_launcher_windows_plugin.dll
+   Compressing: D:\a\anode\anode\dist\6.0.1+60001\hiddify-6.0.1+60001-windows-setup_exe\vclibs_plugin.dll
+   Compressing: D:\a\anode\anode\dist\6.0.1+60001\hiddify-6.0.1+60001-windows-setup_exe\vcruntime140.dll
+   Compressing: D:\a\anode\anode\dist\6.0.1+60001\hiddify-6.0.1+60001-windows-setup_exe\vcruntime140_1.dll
+   Compressing: D:\a\anode\anode\dist\6.0.1+60001\hiddify-6.0.1+60001-windows-setup_exe\window_manager_plugin.dll
+   Compressing: D:\a\anode\anode\dist\6.0.1+60001\hiddify-6.0.1+60001-windows-setup_exe\data\app.so
+   Compressing: D:\a\anode\anode\dist\6.0.1+60001\hiddify-6.0.1+60001-windows-setup_exe\data\icudtl.bin
+   Compressing: D:\a\anode\anode\dist\6.0.1+60001\hiddify-6.0.1+60001-windows-setup_exe\data\flutter_assets\AssetManifest.bin
+   Compressing: D:\a\anode\anode\dist\6.0.1+60001\hiddify-6.0.1+60001-windows-setup_exe\data\flutter_assets\FontManifest.json
+   Compressing: D:\a\anode\anode\dist\6.0.1+60001\hiddify-6.0.1+60001-windows-setup_exe\data\flutter_assets\NativeAssetsManifest.json
+   Compressing: D:\a\anode\anode\dist\6.0.1+60001\hiddify-6.0.1+60001-windows-setup_exe\data\flutter_assets\NOTICES.Z
+   Compressing: D:\a\anode\anode\dist\6.0.1+60001\hiddify-6.0.1+60001-windows-setup_exe\data\flutter_assets\assets\config_editor\config_field_docs.json
+   Compressing: D:\a\anode\anode\dist\6.0.1+60001\hiddify-6.0.1+60001-windows-setup_exe\data\flutter_assets\assets\config_editor\config_schema.json
+   Compressing: D:\a\anode\anode\dist\6.0.1+60001\hiddify-6.0.1+60001-windows-setup_exe\data\flutter_assets\assets\fonts\Emoji.ttf
+   Compressing: D:\a\anode\anode\dist\6.0.1+60001\hiddify-6.0.1+60001-windows-setup_exe\data\flutter_assets\assets\fonts\Shabnam.ttf
+   Compressing: D:\a\anode\anode\dist\6.0.1+60001\hiddify-6.0.1+60001-windows-setup_exe\data\flutter_assets\assets\images\connect_norouz.PNG
+   Compressing: D:\a\anode\anode\dist\6.0.1+60001\hiddify-6.0.1+60001-windows-setup_exe\data\flutter_assets\assets\images\disconnect_norouz.PNG
+   Compressing: D:\a\anode\anode\dist\6.0.1+60001\hiddify-6.0.1+60001-windows-setup_exe\data\flutter_assets\assets\images\ir_shir.svg
+   Compressing: D:\a\anode\anode\dist\6.0.1+60001\hiddify-6.0.1+60001-windows-setup_exe\data\flutter_assets\assets\images\logo.svg
+   Compressing: D:\a\anode\anode\dist\6.0.1+60001\hiddify-6.0.1+60001-windows-setup_exe\data\flutter_assets\assets\images\tray_icon.ico
+   Compressing: D:\a\anode\anode\dist\6.0.1+60001\hiddify-6.0.1+60001-windows-setup_exe\data\flutter_assets\assets\images\tray_icon.png
+   Compressing: D:\a\anode\anode\dist\6.0.1+60001\hiddify-6.0.1+60001-windows-setup_exe\data\flutter_assets\assets\images\tray_icon_connected.ico
+   Compressing: D:\a\anode\anode\dist\6.0.1+60001\hiddify-6.0.1+60001-windows-setup_exe\data\flutter_assets\assets\images\tray_icon_connected.png
+   Compressing: D:\a\anode\anode\dist\6.0.1+60001\hiddify-6.0.1+60001-windows-setup_exe\data\flutter_assets\assets\images\tray_icon_connected_dark.png
+   Compressing: D:\a\anode\anode\dist\6.0.1+60001\hiddify-6.0.1+60001-windows-setup_exe\data\flutter_assets\assets\images\tray_icon_connected_light.png
+   Compressing: D:\a\anode\anode\dist\6.0.1+60001\hiddify-6.0.1+60001-windows-setup_exe\data\flutter_assets\assets\images\tray_icon_dark.ico
+   Compressing: D:\a\anode\anode\dist\6.0.1+60001\hiddify-6.0.1+60001-windows-setup_exe\data\flutter_assets\assets\images\tray_icon_dark.png
+   Compressing: D:\a\anode\anode\dist\6.0.1+60001\hiddify-6.0.1+60001-windows-setup_exe\data\flutter_assets\assets\images\tray_icon_disconnected.ico
+   Compressing: D:\a\anode\anode\dist\6.0.1+60001\hiddify-6.0.1+60001-windows-setup_exe\data\flutter_assets\assets\images\tray_icon_disconnected.png
+   Compressing: D:\a\anode\anode\dist\6.0.1+60001\hiddify-6.0.1+60001-windows-setup_exe\data\flutter_assets\assets\images\world_map.png
+   Compressing: D:\a\anode\anode\dist\6.0.1+60001\hiddify-6.0.1+60001-windows-setup_exe\data\flutter_assets\assets\images\orgs\alibabacloud.svg
+   Compressing: D:\a\anode\anode\dist\6.0.1+60001\hiddify-6.0.1+60001-windows-setup_exe\data\flutter_assets\assets\images\orgs\amazonaws.svg
+   Compressing: D:\a\anode\anode\dist\6.0.1+60001\hiddify-6.0.1+60001-windows-setup_exe\data\flutter_assets\assets\images\orgs\cloudflare.svg
+   Compressing: D:\a\anode\anode\dist\6.0.1+60001\hiddify-6.0.1+60001-windows-setup_exe\data\flutter_assets\assets\images\orgs\digitalocean.svg
+   Compressing: D:\a\anode\anode\dist\6.0.1+60001\hiddify-6.0.1+60001-windows-setup_exe\data\flutter_assets\assets\images\orgs\fastly.svg
+   Compressing: D:\a\anode\anode\dist\6.0.1+60001\hiddify-6.0.1+60001-windows-setup_exe\data\flutter_assets\assets\images\orgs\github.svg
+   Compressing: D:\a\anode\anode\dist\6.0.1+60001\hiddify-6.0.1+60001-windows-setup_exe\data\flutter_assets\assets\images\orgs\googlecloud.svg
+   Compressing: D:\a\anode\anode\dist\6.0.1+60001\hiddify-6.0.1+60001-windows-setup_exe\data\flutter_assets\assets\images\orgs\hetzner.svg
+   Compressing: D:\a\anode\anode\dist\6.0.1+60001\hiddify-6.0.1+60001-windows-setup_exe\data\flutter_assets\assets\images\orgs\microsoftazure.svg
+   Compressing: D:\a\anode\anode\dist\6.0.1+60001\hiddify-6.0.1+60001-windows-setup_exe\data\flutter_assets\assets\images\orgs\oracle.svg
+   Compressing: D:\a\anode\anode\dist\6.0.1+60001\hiddify-6.0.1+60001-windows-setup_exe\data\flutter_assets\assets\images\orgs\ovh.svg
+   Compressing: D:\a\anode\anode\dist\6.0.1+60001\hiddify-6.0.1+60001-windows-setup_exe\data\flutter_assets\assets\images\orgs\satellite.svg
+   Compressing: D:\a\anode\anode\dist\6.0.1+60001\hiddify-6.0.1+60001-windows-setup_exe\data\flutter_assets\assets\images\orgs\telegram.svg
+   Compressing: D:\a\anode\anode\dist\6.0.1+60001\hiddify-6.0.1+60001-windows-setup_exe\data\flutter_assets\assets\images\source\ic_launcher_border.png
+   Compressing: D:\a\anode\anode\dist\6.0.1+60001\hiddify-6.0.1+60001-windows-setup_exe\data\flutter_assets\fonts\MaterialIcons-Regular.otf
+   Compressing: D:\a\anode\anode\dist\6.0.1+60001\hiddify-6.0.1+60001-windows-setup_exe\data\flutter_assets\packages\material_ui\shaders\ink_sparkle.frag
+   Compressing: D:\a\anode\anode\dist\6.0.1+60001\hiddify-6.0.1+60001-windows-setup_exe\data\flutter_assets\packages\world_flags\shaders\waved_flag.frag
+   Compressing: D:\a\anode\anode\dist\6.0.1+60001\hiddify-6.0.1+60001-windows-setup_exe\data\flutter_assets\shaders\ink_sparkle.frag
+   Compressing: D:\a\anode\anode\dist\6.0.1+60001\hiddify-6.0.1+60001-windows-setup_exe\data\flutter_assets\shaders\stretch_effect.frag
+   Compressing Setup program executable
+   Updating version info (Setup.exe)
+   Updating manifest (Setup.exe)
+
+Warning: Architecture identifier "x64" is deprecated. Substituting "x64os", but note that "x64compatible" is preferred in most cases. See the "Architecture Identifiers" topic in help file for more information.
+
+Successful compile (43.781 sec). Resulting Setup program filename is:
+D:\a\anode\anode\dist\6.0.1+60001\hiddify-6.0.1+60001-windows-setup.exe
+{
+  "config": {
+    "script_template": "inno_setup.sas",
+    "app_id": "3F1C2A7E-5B8D-4E6A-9C40-7D2B1E8F6A35",
+    "app_name": "hiddify",
+    "app_version": "6.0.1+60001",
+    "display_name": "AnodE",
+    "publisher_name": "AnodE",
+    "publisher_url": "https://github.com/rahaanet2025/anode",
+    "create_desktop_icon": true,
+    "install_dir_name": "{autopf64}\\AnodE",
+    "setup_icon_file": "D:\\a\\anode\\anode\\windows\\runner\\resources\\app_icon.ico",
+    "locales": [
+      "en",
+      "ar",
+      "es",
+      "fa",
+      "fr",
+      "pt",
+      "ru",
+      "tr",
+      "zh"
+    ]
+  },
+  "artifacts": [
+    {
+      "type": "file",
+      "path": "dist/6.0.1+60001/hiddify-6.0.1+60001-windows-setup.exe"
+    }
+  ]
+}
+Successfully packaged dist/6.0.1+60001/hiddify-6.0.1+60001-windows-setup.exe

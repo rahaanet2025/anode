@@ -1,0 +1,250 @@
+ld: warning: object file (/Users/runner/work/anode/anode/build/macos/Build/Products/Release/HiddifyTunnelCore.framework/Versions/A/HiddifyTunnelCore[arm64][2652](web_transport_write_blocked_list.o)) was built for newer 'macOS' version (13.0) than being linked (12.0)
+ld: warning: object file (/Users/runner/work/anode/anode/build/macos/Build/Products/Release/HiddifyTunnelCore.framework/Versions/A/HiddifyTunnelCore[arm64][2655](web_transport_headers.o)) was built for newer 'macOS' version (13.0) than being linked (12.0)
+ld: warning: object file (/Users/runner/work/anode/anode/build/macos/Build/Products/Release/HiddifyTunnelCore.framework/Versions/A/HiddifyTunnelCore[arm64][2663](cached_network_parameters.pb.o)) was built for newer 'macOS' version (13.0) than being linked (12.0)
+ld: warning: object file (/Users/runner/work/anode/anode/build/macos/Build/Products/Release/HiddifyTunnelCore.framework/Versions/A/HiddifyTunnelCore[arm64][2666](uri_template.o)) was built for newer 'macOS' version (13.0) than being linked (12.0)
+ld: warning: object file (/Users/runner/work/anode/anode/build/macos/Build/Products/Release/HiddifyTunnelCore.framework/Versions/A/HiddifyTunnelCore[arm64][2668](duration.pb.o)) was built for newer 'macOS' version (13.0) than being linked (12.0)
+ld: warning: object file (/Users/runner/work/anode/anode/build/macos/Build/Products/Release/HiddifyTunnelCore.framework/Versions/A/HiddifyTunnelCore[arm64][2670](root_store.pb.o)) was built for newer 'macOS' version (13.0) than being linked (12.0)
+ld: warning: object file (/Users/runner/work/anode/anode/build/macos/Build/Products/Release/HiddifyTunnelCore.framework/Versions/A/HiddifyTunnelCore[arm64][2671](signer_set.pb.o)) was built for newer 'macOS' version (13.0) than being linked (12.0)
+ld: warning: object file (/Users/runner/work/anode/anode/build/macos/Build/Products/Release/HiddifyTunnelCore.framework/Versions/A/HiddifyTunnelCore[arm64][2672](timestamp.pb.o)) was built for newer 'macOS' version (13.0) than being linked (12.0)
+ld: warning: object file (/Users/runner/work/anode/anode/build/macos/Build/Products/Release/HiddifyTunnelCore.framework/Versions/A/HiddifyTunnelCore[arm64][2673](address_info.o)) was built for newer 'macOS' version (13.0) than being linked (12.0)
+ld: warning: object file (/Users/runner/work/anode/anode/build/macos/Build/Products/Release/HiddifyTunnelCore.framework/Versions/A/HiddifyTunnelCore[arm64][2674](connect_predictor.o)) was built for newer 'macOS' version (13.0) than being linked (12.0)
+ld: warning: object file (/Users/runner/work/anode/anode/build/macos/Build/Products/Release/HiddifyTunnelCore.framework/Versions/A/HiddifyTunnelCore[arm64][2675](connect_predictor_lru_cache.o)) was built for newer 'macOS' version (13.0) than being linked (12.0)
+ld: warning: object file (/Users/runner/work/anode/anode/build/macos/Build/Products/Release/HiddifyTunnelCore.framework/Versions/A/HiddifyTunnelCore[arm64][2676](context_host_resolver.o)) was built for newer 'macOS' version (13.0) than being linked (12.0)
+ld: warning: object file (/Users/runner/work/anode/anode/build/macos/Build/Products/Release/HiddifyTunnelCore.framework/Versions/A/HiddifyTunnelCore[arm64][2677](dns_alias_utility.o)) was built for newer 'macOS' version (13.0) than being linked (12.0)
+ld: warning: object file (/Users/runner/work/anode/anode/build/macos/Build/Products/Release/HiddifyTunnelCore.framework/Versions/A/HiddifyTunnelCore[arm64][2678](dns_attempt.o)) was built for newer 'macOS' version (13.0) than being linked (12.0)
+ld: warning: object file (/Users/runner/work/anode/anode/build/macos/Build/Products/Release/HiddifyTunnelCore.framework/Versions/A/HiddifyTunnelCore[arm64][2679](dns_config.o)) was built for newer 'macOS' version (13.0) than being linked (12.0)
+ld: warning: object file (/Users/runner/work/anode/anode/build/macos/Build/Products/Release/HiddifyTunnelCore.framework/Versions/A/HiddifyTunnelCore[arm64][2680](dns_config_service.o)) was built for newer 'macOS' version (13.0) than being linked (12.0)
+ld: warning: object file (/Users/runner/work/anode/anode/build/macos/Build/Products/Release/HiddifyTunnelCore.framework/Versions/A/HiddifyTunnelCore[arm64][2681](dns_hosts.o)) was built for newer 'macOS' version (13.0) than being linked (12.0)
+ld: warning: object file (/Users/runner/work/anode/anode/build/macos/Build/Products/Release/HiddifyTunnelCore.framework/Versions/A/HiddifyTunnelCore[arm64][2682](dns_http_attempt.o)) was built for newer 'macOS' version (13.0) than being linked (12.0)
+ld: warning: object file (/Users/runner/work/anode/anode/build/macos/Build/Products/Release/HiddifyTunnelCore.framework/Versions/A/HiddifyTunnelCore[arm64][2683](dns_names_util.o)) was built for newer 'macOS' version (13.0) than being linked (12.0)
+ld: warning: object file (/Users/runner/work/anode/anode/build/macos/Build/Products/Release/HiddifyTunnelCore.framework/Versions/A/HiddifyTunnelCore[arm64][2684](dns_query.o)) was built for newer 'macOS' version (13.0) than being linked (12.0)
+ld: warning: object file (/Users/runner/work/anode/anode/build/macos/Build/Products/Release/HiddifyTunnelCore.framework/Versions/A/HiddifyTunnelCore[arm64][2685](dns_reloader.o)) was built for newer 'macOS' version (13.0) than being linked (12.0)
+ld: warning: object file (/Users/runner/work/anode/anode/build/macos/Build/Products/Release/HiddifyTunnelCore.framework/Versions/A/HiddifyTunnelCore[arm64][2686](dns_response.o)) was built for newer 'macOS' version (13.0) than being linked (12.0)
+ld: warning: object file (/Users/runner/work/anode/anode/build/macos/Build/Products/Release/HiddifyTunnelCore.framework/Versions/A/HiddifyTunnelCore[arm64][2687](dns_response_result_extractor.o)) was built for newer 'macOS' version (13.0) than being linked (12.0)
+ld: warning: object file (/Users/runner/work/anode/anode/build/macos/Build/Products/Release/HiddifyTunnelCore.framework/Versions/A/HiddifyTunnelCore[arm64][2688](dns_server_iterator.o)) was built for newer 'macOS' version (13.0) than being linked (12.0)
+ld: warning: object file (/Users/runner/work/anode/anode/build/macos/Build/Products/Release/HiddifyTunnelCore.framework/Versions/A/HiddifyTunnelCore[arm64][2689](dns_session.o)) was built for newer 'macOS' version (13.0) than being linked (12.0)
+ld: warning: object file (/Users/runner/work/anode/anode/build/macos/Build/Products/Release/HiddifyTunnelCore.framework/Versions/A/HiddifyTunnelCore[arm64][2690](dns_task_results_manager.o)) was built for newer 'macOS' version (13.0) than being linked (12.0)
+ld: warning: object file (/Users/runner/work/anode/anode/build/macos/Build/Products/Release/HiddifyTunnelCore.framework/Versions/A/HiddifyTunnelCore[arm64][2691](dns_tcp_attempt.o)) was built for newer 'macOS' version (13.0) than being linked (12.0)
+ld: warning: object file (/Users/runner/work/anode/anode/build/macos/Build/Products/Release/HiddifyTunnelCore.framework/Versions/A/HiddifyTunnelCore[arm64][2692](dns_transaction.o)) was built for newer 'macOS' version (13.0) than being linked (12.0)
+ld: warning: object file (/Users/runner/work/anode/anode/build/macos/Build/Products/Release/HiddifyTunnelCore.framework/Versions/A/HiddifyTunnelCore[arm64][2693](dns_udp_attempt.o)) was built for newer 'macOS' version (13.0) than being linked (12.0)
+ld: warning: object file (/Users/runner/work/anode/anode/build/macos/Build/Products/Release/HiddifyTunnelCore.framework/Versions/A/HiddifyTunnelCore[arm64][2694](dns_udp_tracker.o)) was built for newer 'macOS' version (13.0) than being linked (12.0)
+ld: warning: object file (/Users/runner/work/anode/anode/build/macos/Build/Products/Release/HiddifyTunnelCore.framework/Versions/A/HiddifyTunnelCore[arm64][2695](dns_util.o)) was built for newer 'macOS' version (13.0) than being linked (12.0)
+ld: warning: object file (/Users/runner/work/anode/anode/build/macos/Build/Products/Release/HiddifyTunnelCore.framework/Versions/A/HiddifyTunnelCore[arm64][2697](host_cache.o)) was built for newer 'macOS' version (13.0) than being linked (12.0)
+ld: warning: object file (/Users/runner/work/anode/anode/build/macos/Build/Products/Release/HiddifyTunnelCore.framework/Versions/A/HiddifyTunnelCore[arm64][2698](host_resolver.o)) was built for newer 'macOS' version (13.0) than being linked (12.0)
+ld: warning: object file (/Users/runner/work/anode/anode/build/macos/Build/Products/Release/HiddifyTunnelCore.framework/Versions/A/HiddifyTunnelCore[arm64][2699](host_resolver_cache.o)) was built for newer 'macOS' version (13.0) than being linked (12.0)
+ld: warning: object file (/Users/runner/work/anode/anode/build/macos/Build/Products/Release/HiddifyTunnelCore.framework/Versions/A/HiddifyTunnelCore[arm64][2700](host_resolver_dns_task.o)) was built for newer 'macOS' version (13.0) than being linked (12.0)
+ld: warning: object file (/Users/runner/work/anode/anode/build/macos/Build/Products/Release/HiddifyTunnelCore.framework/Versions/A/HiddifyTunnelCore[arm64][2701](host_resolver_internal_result.o)) was built for newer 'macOS' version (13.0) than being linked (12.0)
+ld: warning: object file (/Users/runner/work/anode/anode/build/macos/Build/Products/Release/HiddifyTunnelCore.framework/Versions/A/HiddifyTunnelCore[arm64][2702](host_resolver_manager.o)) was built for newer 'macOS' version (13.0) than being linked (12.0)
+ld: warning: object file (/Users/runner/work/anode/anode/build/macos/Build/Products/Release/HiddifyTunnelCore.framework/Versions/A/HiddifyTunnelCore[arm64][2703](host_resolver_manager_job.o)) was built for newer 'macOS' version (13.0) than being linked (12.0)
+ld: warning: object file (/Users/runner/work/anode/anode/build/macos/Build/Products/Release/HiddifyTunnelCore.framework/Versions/A/HiddifyTunnelCore[arm64][2704](host_resolver_manager_request_impl.o)) was built for newer 'macOS' version (13.0) than being linked (12.0)
+ld: warning: object file (/Users/runner/work/anode/anode/build/macos/Build/Products/Release/HiddifyTunnelCore.framework/Versions/A/HiddifyTunnelCore[arm64][2705](host_resolver_manager_service_endpoint_request_impl.o)) was built for newer 'macOS' version (13.0) than being linked (12.0)
+ld: warning: object file (/Users/runner/work/anode/anode/build/macos/Build/Products/Release/HiddifyTunnelCore.framework/Versions/A/HiddifyTunnelCore[arm64][2706](host_resolver_mdns_listener_impl.o)) was built for newer 'macOS' version (13.0) than being linked (12.0)
+ld: warning: object file (/Users/runner/work/anode/anode/build/macos/Build/Products/Release/HiddifyTunnelCore.framework/Versions/A/HiddifyTunnelCore[arm64][2707](host_resolver_mdns_task.o)) was built for newer 'macOS' version (13.0) than being linked (12.0)
+ld: warning: object file (/Users/runner/work/anode/anode/build/macos/Build/Products/Release/HiddifyTunnelCore.framework/Versions/A/HiddifyTunnelCore[arm64][2708](host_resolver_nat64_task.o)) was built for newer 'macOS' version (13.0) than being linked (12.0)
+ld: warning: object file (/Users/runner/work/anode/anode/build/macos/Build/Products/Release/HiddifyTunnelCore.framework/Versions/A/HiddifyTunnelCore[arm64][2709](host_resolver_proc.o)) was built for newer 'macOS' version (13.0) than being linked (12.0)
+ld: warning: object file (/Users/runner/work/anode/anode/build/macos/Build/Products/Release/HiddifyTunnelCore.framework/Versions/A/HiddifyTunnelCore[arm64][2710](host_resolver_system_task.o)) was built for newer 'macOS' version (13.0) than being linked (12.0)
+ld: warning: object file (/Users/runner/work/anode/anode/build/macos/Build/Products/Release/HiddifyTunnelCore.framework/Versions/A/HiddifyTunnelCore[arm64][2711](https_record_rdata.o)) was built for newer 'macOS' version (13.0) than being linked (12.0)
+ld: warning: object file (/Users/runner/work/anode/anode/build/macos/Build/Products/Release/HiddifyTunnelCore.framework/Versions/A/HiddifyTunnelCore[arm64][2712](httpssvc_metrics.o)) was built for newer 'macOS' version (13.0) than being linked (12.0)
+ld: warning: object file (/Users/runner/work/anode/anode/build/macos/Build/Products/Release/HiddifyTunnelCore.framework/Versions/A/HiddifyTunnelCore[arm64][2713](loopback_only.o)) was built for newer 'macOS' version (13.0) than being linked (12.0)
+ld: warning: object file (/Users/runner/work/anode/anode/build/macos/Build/Products/Release/HiddifyTunnelCore.framework/Versions/A/HiddifyTunnelCore[arm64][2714](mapped_host_resolver.o)) was built for newer 'macOS' version (13.0) than being linked (12.0)
+ld: warning: object file (/Users/runner/work/anode/anode/build/macos/Build/Products/Release/HiddifyTunnelCore.framework/Versions/A/HiddifyTunnelCore[arm64][2716](opt_record_rdata.o)) was built for newer 'macOS' version (13.0) than being linked (12.0)
+ld: warning: object file (/Users/runner/work/anode/anode/build/macos/Build/Products/Release/HiddifyTunnelCore.framework/Versions/A/HiddifyTunnelCore[arm64][2717](record_parsed.o)) was built for newer 'macOS' version (13.0) than being linked (12.0)
+ld: warning: object file (/Users/runner/work/anode/anode/build/macos/Build/Products/Release/HiddifyTunnelCore.framework/Versions/A/HiddifyTunnelCore[arm64][2718](record_rdata.o)) was built for newer 'macOS' version (13.0) than being linked (12.0)
+ld: warning: object file (/Users/runner/work/anode/anode/build/macos/Build/Products/Release/HiddifyTunnelCore.framework/Versions/A/HiddifyTunnelCore[arm64][2719](resolve_context.o)) was built for newer 'macOS' version (13.0) than being linked (12.0)
+ld: warning: object file (/Users/runner/work/anode/anode/build/macos/Build/Products/Release/HiddifyTunnelCore.framework/Versions/A/HiddifyTunnelCore[arm64][2720](serial_worker.o)) was built for newer 'macOS' version (13.0) than being linked (12.0)
+ld: warning: object file (/Users/runner/work/anode/anode/build/macos/Build/Products/Release/HiddifyTunnelCore.framework/Versions/A/HiddifyTunnelCore[arm64][2721](stale_host_resolver.o)) was built for newer 'macOS' version (13.0) than being linked (12.0)
+ld: warning: object file (/Users/runner/work/anode/anode/build/macos/Build/Products/Release/HiddifyTunnelCore.framework/Versions/A/HiddifyTunnelCore[arm64][2722](system_dns_config_change_notifier.o)) was built for newer 'macOS' version (13.0) than being linked (12.0)
+ld: warning: object file (/Users/runner/work/anode/anode/build/macos/Build/Products/Release/HiddifyTunnelCore.framework/Versions/A/HiddifyTunnelCore[arm64][2724](dns_config_watcher_mac.o)) was built for newer 'macOS' version (13.0) than being linked (12.0)
+ld: warning: object file (/Users/runner/work/anode/anode/build/macos/Build/Products/Release/HiddifyTunnelCore.framework/Versions/A/HiddifyTunnelCore[arm64][2725](notify_watcher_mac.o)) was built for newer 'macOS' version (13.0) than being linked (12.0)
+ld: warning: object file (/Users/runner/work/anode/anode/build/macos/Build/Products/Release/HiddifyTunnelCore.framework/Versions/A/HiddifyTunnelCore[arm64][2726](dns_platform_attempt_factory_not_implemented.o)) was built for newer 'macOS' version (13.0) than being linked (12.0)
+ld: warning: object file (/Users/runner/work/anode/anode/build/macos/Build/Products/Release/HiddifyTunnelCore.framework/Versions/A/HiddifyTunnelCore[arm64][2727](dns_config_service_posix.o)) was built for newer 'macOS' version (13.0) than being linked (12.0)
+ld: warning: object file (/Users/runner/work/anode/anode/build/macos/Build/Products/Release/HiddifyTunnelCore.framework/Versions/A/HiddifyTunnelCore[arm64][2728](dns_client.o)) was built for newer 'macOS' version (13.0) than being linked (12.0)
+ld: warning: object file (/Users/runner/work/anode/anode/build/macos/Build/Products/Release/HiddifyTunnelCore.framework/Versions/A/HiddifyTunnelCore[arm64][2729](address_sorter_posix.o)) was built for newer 'macOS' version (13.0) than being linked (12.0)
+ld: warning: object file (/Users/runner/work/anode/anode/build/macos/Build/Products/Release/HiddifyTunnelCore.framework/Versions/A/HiddifyTunnelCore[arm64][2730](dns_config_overrides.o)) was built for newer 'macOS' version (13.0) than being linked (12.0)
+ld: warning: object file (/Users/runner/work/anode/anode/build/macos/Build/Products/Release/HiddifyTunnelCore.framework/Versions/A/HiddifyTunnelCore[arm64][2731](dns_over_https_config.o)) was built for newer 'macOS' version (13.0) than being linked (12.0)
+ld: warning: object file (/Users/runner/work/anode/anode/build/macos/Build/Products/Release/HiddifyTunnelCore.framework/Versions/A/HiddifyTunnelCore[arm64][2732](dns_over_https_server_config.o)) was built for newer 'macOS' version (13.0) than being linked (12.0)
+ld: warning: object file (/Users/runner/work/anode/anode/build/macos/Build/Products/Release/HiddifyTunnelCore.framework/Versions/A/HiddifyTunnelCore[arm64][2733](dns_query_type.o)) was built for newer 'macOS' version (13.0) than being linked (12.0)
+ld: warning: object file (/Users/runner/work/anode/anode/build/macos/Build/Products/Release/HiddifyTunnelCore.framework/Versions/A/HiddifyTunnelCore[arm64][2734](doh_provider_entry.o)) was built for newer 'macOS' version (13.0) than being linked (12.0)
+ld: warning: object file (/Users/runner/work/anode/anode/build/macos/Build/Products/Release/HiddifyTunnelCore.framework/Versions/A/HiddifyTunnelCore[arm64][2735](host_resolver_results.o)) was built for newer 'macOS' version (13.0) than being linked (12.0)
+ld: warning: object file (/Users/runner/work/anode/anode/build/macos/Build/Products/Release/HiddifyTunnelCore.framework/Versions/A/HiddifyTunnelCore[arm64][2736](host_resolver_source.o)) was built for newer 'macOS' version (13.0) than being linked (12.0)
+ld: warning: object file (/Users/runner/work/anode/anode/build/macos/Build/Products/Release/HiddifyTunnelCore.framework/Versions/A/HiddifyTunnelCore[arm64][2737](resolve_error_info.o)) was built for newer 'macOS' version (13.0) than being linked (12.0)
+ld: warning: object file (/Users/runner/work/anode/anode/build/macos/Build/Products/Release/HiddifyTunnelCore.framework/Versions/A/HiddifyTunnelCore[arm64][2738](secure_dns_policy.o)) was built for newer 'macOS' version (13.0) than being linked (12.0)
+ld: warning: object file (/Users/runner/work/anode/anode/build/macos/Build/Products/Release/HiddifyTunnelCore.framework/Versions/A/HiddifyTunnelCore[arm64][2739](util.o)) was built for newer 'macOS' version (13.0) than being linked (12.0)
+ld: warning: object file (/Users/runner/work/anode/anode/build/macos/Build/Products/Release/HiddifyTunnelCore.framework/Versions/A/HiddifyTunnelCore[arm64][2740](resolv_reader.o)) was built for newer 'macOS' version (13.0) than being linked (12.0)
+ld: warning: object file (/Users/runner/work/anode/anode/build/macos/Build/Products/Release/HiddifyTunnelCore.framework/Versions/A/HiddifyTunnelCore[arm64][2741](scoped_res_state.o)) was built for newer 'macOS' version (13.0) than being linked (12.0)
+ld: warning: object file (/Users/runner/work/anode/anode/build/macos/Build/Products/Release/HiddifyTunnelCore.framework/Versions/A/HiddifyTunnelCore[arm64][2742](isolation_info.pb.o)) was built for newer 'macOS' version (13.0) than being linked (12.0)
+ld: warning: object file (/Users/runner/work/anode/anode/build/macos/Build/Products/Release/HiddifyTunnelCore.framework/Versions/A/HiddifyTunnelCore[arm64][2743](decoder.o)) was built for newer 'macOS' version (13.0) than being linked (12.0)
+ld: warning: object file (/Users/runner/work/anode/anode/build/macos/Build/Products/Release/HiddifyTunnelCore.framework/Versions/A/HiddifyTunnelCore[arm64][2744](bit_reader.o)) was built for newer 'macOS' version (13.0) than being linked (12.0)
+ld: warning: object file (/Users/runner/work/anode/anode/build/macos/Build/Products/Release/HiddifyTunnelCore.framework/Versions/A/HiddifyTunnelCore[arm64][2745](decode.o)) was built for newer 'macOS' version (13.0) than being linked (12.0)
+ld: warning: object file (/Users/runner/work/anode/anode/build/macos/Build/Products/Release/HiddifyTunnelCore.framework/Versions/A/HiddifyTunnelCore[arm64][2746](huffman.o)) was built for newer 'macOS' version (13.0) than being linked (12.0)
+ld: warning: object file (/Users/runner/work/anode/anode/build/macos/Build/Products/Release/HiddifyTunnelCore.framework/Versions/A/HiddifyTunnelCore[arm64][2747](prefix.o)) was built for newer 'macOS' version (13.0) than being linked (12.0)
+ld: warning: object file (/Users/runner/work/anode/anode/build/macos/Build/Products/Release/HiddifyTunnelCore.framework/Versions/A/HiddifyTunnelCore[arm64][2748](state.o)) was built for newer 'macOS' version (13.0) than being linked (12.0)
+ld: warning: object file (/Users/runner/work/anode/anode/build/macos/Build/Products/Release/HiddifyTunnelCore.framework/Versions/A/HiddifyTunnelCore[arm64][2749](static_init.o)) was built for newer 'macOS' version (13.0) than being linked (12.0)
+ld: warning: object file (/Users/runner/work/anode/anode/build/macos/Build/Products/Release/HiddifyTunnelCore.framework/Versions/A/HiddifyTunnelCore[arm64][2750](constants.o)) was built for newer 'macOS' version (13.0) than being linked (12.0)
+ld: warning: object file (/Users/runner/work/anode/anode/build/macos/Build/Products/Release/HiddifyTunnelCore.framework/Versions/A/HiddifyTunnelCore[arm64][2751](context.o)) was built for newer 'macOS' version (13.0) than being linked (12.0)
+ld: warning: object file (/Users/runner/work/anode/anode/build/macos/Build/Products/Release/HiddifyTunnelCore.framework/Versions/A/HiddifyTunnelCore[arm64][2752](dictionary.o)) was built for newer 'macOS' version (13.0) than being linked (12.0)
+ld: warning: object file (/Users/runner/work/anode/anode/build/macos/Build/Products/Release/HiddifyTunnelCore.framework/Versions/A/HiddifyTunnelCore[arm64][2753](platform.o)) was built for newer 'macOS' version (13.0) than being linked (12.0)
+ld: warning: object file (/Users/runner/work/anode/anode/build/macos/Build/Products/Release/HiddifyTunnelCore.framework/Versions/A/HiddifyTunnelCore[arm64][2754](shared_dictionary.o)) was built for newer 'macOS' version (13.0) than being linked (12.0)
+ld: warning: object file (/Users/runner/work/anode/anode/build/macos/Build/Products/Release/HiddifyTunnelCore.framework/Versions/A/HiddifyTunnelCore[arm64][2755](transform.o)) was built for newer 'macOS' version (13.0) than being linked (12.0)
+ld: warning: object file (/Users/runner/work/anode/anode/build/macos/Build/Products/Release/HiddifyTunnelCore.framework/Versions/A/HiddifyTunnelCore[arm64][2756](huf_decompress.o)) was built for newer 'macOS' version (13.0) than being linked (12.0)
+ld: warning: object file (/Users/runner/work/anode/anode/build/macos/Build/Products/Release/HiddifyTunnelCore.framework/Versions/A/HiddifyTunnelCore[arm64][2757](zstd_ddict.o)) was built for newer 'macOS' version (13.0) than being linked (12.0)
+ld: warning: object file (/Users/runner/work/anode/anode/build/macos/Build/Products/Release/HiddifyTunnelCore.framework/Versions/A/HiddifyTunnelCore[arm64][2758](zstd_decompress.o)) was built for newer 'macOS' version (13.0) than being linked (12.0)
+ld: warning: object file (/Users/runner/work/anode/anode/build/macos/Build/Products/Release/HiddifyTunnelCore.framework/Versions/A/HiddifyTunnelCore[arm64][2759](zstd_decompress_block.o)) was built for newer 'macOS' version (13.0) than being linked (12.0)
+ld: warning: object file (/Users/runner/work/anode/anode/build/macos/Build/Products/Release/HiddifyTunnelCore.framework/Versions/A/HiddifyTunnelCore[arm64][2761](entropy_common.o)) was built for newer 'macOS' version (13.0) than being linked (12.0)
+ld: warning: object file (/Users/runner/work/anode/anode/build/macos/Build/Products/Release/HiddifyTunnelCore.framework/Versions/A/HiddifyTunnelCore[arm64][2762](error_private.o)) was built for newer 'macOS' version (13.0) than being linked (12.0)
+ld: warning: object file (/Users/runner/work/anode/anode/build/macos/Build/Products/Release/HiddifyTunnelCore.framework/Versions/A/HiddifyTunnelCore[arm64][2763](fse_decompress.o)) was built for newer 'macOS' version (13.0) than being linked (12.0)
+ld: warning: object file (/Users/runner/work/anode/anode/build/macos/Build/Products/Release/HiddifyTunnelCore.framework/Versions/A/HiddifyTunnelCore[arm64][2766](xxhash.o)) was built for newer 'macOS' version (13.0) than being linked (12.0)
+ld: warning: object file (/Users/runner/work/anode/anode/build/macos/Build/Products/Release/HiddifyTunnelCore.framework/Versions/A/HiddifyTunnelCore[arm64][2767](zstd_common.o)) was built for newer 'macOS' version (13.0) than being linked (12.0)
+ld: warning: object file (/Users/runner/work/anode/anode/build/macos/Build/Products/Release/HiddifyTunnelCore.framework/Versions/A/HiddifyTunnelCore[arm64][2768](time_tracker.o)) was built for newer 'macOS' version (13.0) than being linked (12.0)
+ld: warning: object file (/Users/runner/work/anode/anode/build/macos/Build/Products/Release/HiddifyTunnelCore.framework/Versions/A/HiddifyTunnelCore[arm64][2780](transport_security_state.o)) was built for newer 'macOS' version (13.0) than being linked (12.0)
+ld: warning: object file (/Users/runner/work/anode/anode/build/macos/Build/Products/Release/HiddifyTunnelCore.framework/Versions/A/HiddifyTunnelCore[arm64][2781](version_info.o)) was built for newer 'macOS' version (13.0) than being linked (12.0)
+ld: warning: object file (/Users/runner/work/anode/anode/build/macos/Build/Products/Release/HiddifyTunnelCore.framework/Versions/A/HiddifyTunnelCore[arm64][2782](request_context_config.pb.o)) was built for newer 'macOS' version (13.0) than being linked (12.0)
+ld: warning: object file (/Users/runner/work/anode/anode/build/macos/Build/Products/Release/HiddifyTunnelCore.framework/Versions/A/HiddifyTunnelCore[arm64][2784](default_pref_store.o)) was built for newer 'macOS' version (13.0) than being linked (12.0)
+ld: warning: object file (/Users/runner/work/anode/anode/build/macos/Build/Products/Release/HiddifyTunnelCore.framework/Versions/A/HiddifyTunnelCore[arm64][2786](json_pref_store.o)) was built for newer 'macOS' version (13.0) than being linked (12.0)
+ld: warning: object file (/Users/runner/work/anode/anode/build/macos/Build/Products/Release/HiddifyTunnelCore.framework/Versions/A/HiddifyTunnelCore[arm64][2788](persistent_pref_store.o)) was built for newer 'macOS' version (13.0) than being linked (12.0)
+ld: warning: object file (/Users/runner/work/anode/anode/build/macos/Build/Products/Release/HiddifyTunnelCore.framework/Versions/A/HiddifyTunnelCore[arm64][2789](pref_change_registrar.o)) was built for newer 'macOS' version (13.0) than being linked (12.0)
+ld: warning: object file (/Users/runner/work/anode/anode/build/macos/Build/Products/Release/HiddifyTunnelCore.framework/Versions/A/HiddifyTunnelCore[arm64][2791](pref_notifier_impl.o)) was built for newer 'macOS' version (13.0) than being linked (12.0)
+ld: warning: object file (/Users/runner/work/anode/anode/build/macos/Build/Products/Release/HiddifyTunnelCore.framework/Versions/A/HiddifyTunnelCore[arm64][2792](pref_registry.o)) was built for newer 'macOS' version (13.0) than being linked (12.0)
+ld: warning: object file (/Users/runner/work/anode/anode/build/macos/Build/Products/Release/HiddifyTunnelCore.framework/Versions/A/HiddifyTunnelCore[arm64][2793](pref_registry_simple.o)) was built for newer 'macOS' version (13.0) than being linked (12.0)
+ld: warning: object file (/Users/runner/work/anode/anode/build/macos/Build/Products/Release/HiddifyTunnelCore.framework/Versions/A/HiddifyTunnelCore[arm64][2794](pref_service.o)) was built for newer 'macOS' version (13.0) than being linked (12.0)
+ld: warning: object file (/Users/runner/work/anode/anode/build/macos/Build/Products/Release/HiddifyTunnelCore.framework/Versions/A/HiddifyTunnelCore[arm64][2795](pref_service_factory.o)) was built for newer 'macOS' version (13.0) than being linked (12.0)
+ld: warning: object file (/Users/runner/work/anode/anode/build/macos/Build/Products/Release/HiddifyTunnelCore.framework/Versions/A/HiddifyTunnelCore[arm64][2796](pref_store.o)) was built for newer 'macOS' version (13.0) than being linked (12.0)
+ld: warning: object file (/Users/runner/work/anode/anode/build/macos/Build/Products/Release/HiddifyTunnelCore.framework/Versions/A/HiddifyTunnelCore[arm64][2797](pref_value_map.o)) was built for newer 'macOS' version (13.0) than being linked (12.0)
+ld: warning: object file (/Users/runner/work/anode/anode/build/macos/Build/Products/Release/HiddifyTunnelCore.framework/Versions/A/HiddifyTunnelCore[arm64][2798](pref_value_store.o)) was built for newer 'macOS' version (13.0) than being linked (12.0)
+ld: warning: object file (/Users/runner/work/anode/anode/build/macos/Build/Products/Release/HiddifyTunnelCore.framework/Versions/A/HiddifyTunnelCore[arm64][2803](writeable_pref_store.o)) was built for newer 'macOS' version (13.0) than being linked (12.0)
+ld: warning: object file (/Users/runner/work/anode/anode/build/macos/Build/Products/Release/HiddifyTunnelCore.framework/Versions/A/HiddifyTunnelCore[arm64][2804](algorithm.o)) was built for newer 'macOS' version (13.0) than being linked (12.0)
+ld: warning: object file (/Users/runner/work/anode/anode/build/macos/Build/Products/Release/HiddifyTunnelCore.framework/Versions/A/HiddifyTunnelCore[arm64][2809](call_once.o)) was built for newer 'macOS' version (13.0) than being linked (12.0)
+ld: warning: object file (/Users/runner/work/anode/anode/build/macos/Build/Products/Release/HiddifyTunnelCore.framework/Versions/A/HiddifyTunnelCore[arm64][2811](chrono.o)) was built for newer 'macOS' version (13.0) than being linked (12.0)
+ld: warning: object file (/Users/runner/work/anode/anode/build/macos/Build/Products/Release/HiddifyTunnelCore.framework/Versions/A/HiddifyTunnelCore[arm64][2812](condition_variable.o)) was built for newer 'macOS' version (13.0) than being linked (12.0)
+ld: warning: object file (/Users/runner/work/anode/anode/build/macos/Build/Products/Release/HiddifyTunnelCore.framework/Versions/A/HiddifyTunnelCore[arm64][2813](condition_variable_destructor.o)) was built for newer 'macOS' version (13.0) than being linked (12.0)
+ld: warning: object file (/Users/runner/work/anode/anode/build/macos/Build/Products/Release/HiddifyTunnelCore.framework/Versions/A/HiddifyTunnelCore[arm64][2814](error_category.o)) was built for newer 'macOS' version (13.0) than being linked (12.0)
+ld: warning: object file (/Users/runner/work/anode/anode/build/macos/Build/Products/Release/HiddifyTunnelCore.framework/Versions/A/HiddifyTunnelCore[arm64][2821](functional.o)) was built for newer 'macOS' version (13.0) than being linked (12.0)
+ld: warning: object file (/Users/runner/work/anode/anode/build/macos/Build/Products/Release/HiddifyTunnelCore.framework/Versions/A/HiddifyTunnelCore[arm64][2822](future.o)) was built for newer 'macOS' version (13.0) than being linked (12.0)
+ld: warning: object file (/Users/runner/work/anode/anode/build/macos/Build/Products/Release/HiddifyTunnelCore.framework/Versions/A/HiddifyTunnelCore[arm64][2823](hash.o)) was built for newer 'macOS' version (13.0) than being linked (12.0)
+ld: warning: object file (/Users/runner/work/anode/anode/build/macos/Build/Products/Release/HiddifyTunnelCore.framework/Versions/A/HiddifyTunnelCore[arm64][2824](ios.o)) was built for newer 'macOS' version (13.0) than being linked (12.0)
+ld: warning: object file (/Users/runner/work/anode/anode/build/macos/Build/Products/Release/HiddifyTunnelCore.framework/Versions/A/HiddifyTunnelCore[arm64][2825](ios.instantiations.o)) was built for newer 'macOS' version (13.0) than being linked (12.0)
+ld: warning: object file (/Users/runner/work/anode/anode/build/macos/Build/Products/Release/HiddifyTunnelCore.framework/Versions/A/HiddifyTunnelCore[arm64][2827](locale.o)) was built for newer 'macOS' version (13.0) than being linked (12.0)
+ld: warning: object file (/Users/runner/work/anode/anode/build/macos/Build/Products/Release/HiddifyTunnelCore.framework/Versions/A/HiddifyTunnelCore[arm64][2828](memory.o)) was built for newer 'macOS' version (13.0) than being linked (12.0)
+ld: warning: object file (/Users/runner/work/anode/anode/build/macos/Build/Products/Release/HiddifyTunnelCore.framework/Versions/A/HiddifyTunnelCore[arm64][2829](mutex.o)) was built for newer 'macOS' version (13.0) than being linked (12.0)
+ld: warning: object file (/Users/runner/work/anode/anode/build/macos/Build/Products/Release/HiddifyTunnelCore.framework/Versions/A/HiddifyTunnelCore[arm64][2830](mutex_destructor.o)) was built for newer 'macOS' version (13.0) than being linked (12.0)
+ld: warning: object file (/Users/runner/work/anode/anode/build/macos/Build/Products/Release/HiddifyTunnelCore.framework/Versions/A/HiddifyTunnelCore[arm64][2836](regex.o)) was built for newer 'macOS' version (13.0) than being linked (12.0)
+ld: warning: object file (/Users/runner/work/anode/anode/build/macos/Build/Products/Release/HiddifyTunnelCore.framework/Versions/A/HiddifyTunnelCore[arm64][2841](stdexcept.o)) was built for newer 'macOS' version (13.0) than being linked (12.0)
+ld: warning: object file (/Users/runner/work/anode/anode/build/macos/Build/Products/Release/HiddifyTunnelCore.framework/Versions/A/HiddifyTunnelCore[arm64][2842](string.o)) was built for newer 'macOS' version (13.0) than being linked (12.0)
+ld: warning: object file (/Users/runner/work/anode/anode/build/macos/Build/Products/Release/HiddifyTunnelCore.framework/Versions/A/HiddifyTunnelCore[arm64][2844](system_error.o)) was built for newer 'macOS' version (13.0) than being linked (12.0)
+ld: warning: object file (/Users/runner/work/anode/anode/build/macos/Build/Products/Release/HiddifyTunnelCore.framework/Versions/A/HiddifyTunnelCore[arm64][2845](thread.o)) was built for newer 'macOS' version (13.0) than being linked (12.0)
+ld: warning: object file (/Users/runner/work/anode/anode/build/macos/Build/Products/Release/HiddifyTunnelCore.framework/Versions/A/HiddifyTunnelCore[arm64][2850](verbose_abort.o)) was built for newer 'macOS' version (13.0) than being linked (12.0)
+ld: warning: object file (/Users/runner/work/anode/anode/build/macos/Build/Products/Release/HiddifyTunnelCore.framework/Versions/A/HiddifyTunnelCore[arm64][2851](new.o)) was built for newer 'macOS' version (13.0) than being linked (12.0)
+ld: warning: search path '/Users/runner/Library/Developer/DVTDownloads/MetalToolchain/mounts/058e1b31129b642e40598a87b55aa54b2a29e538/Metal.xctoolchain/usr/lib/swift/macosx' not found
+ld: warning: search path '/Users/runner/Library/Developer/DVTDownloads/MetalToolchain/mounts/058e1b31129b642e40598a87b55aa54b2a29e538/Metal.xctoolchain/usr/lib/swift/macosx' not found
+Archive:  /Users/runner/work/anode/anode/build/macos/Build/Products/Release/LaunchAtLogin_LaunchAtLogin.bundle/Contents/Resources/LaunchAtLoginHelper.zip
+   creating: /Users/runner/work/anode/anode/build/macos/Build/Products/Release/Hiddify.app/Contents/Library/LoginItems//LaunchAtLoginHelper.app
+   creating: /Users/runner/work/anode/anode/build/macos/Build/Products/Release/Hiddify.app/Contents/Library/LoginItems//LaunchAtLoginHelper.app/Contents
+   creating: /Users/runner/work/anode/anode/build/macos/Build/Products/Release/Hiddify.app/Contents/Library/LoginItems//LaunchAtLoginHelper.app/Contents/_CodeSignature
+   creating: /Users/runner/work/anode/anode/build/macos/Build/Products/Release/Hiddify.app/Contents/Library/LoginItems//LaunchAtLoginHelper.app/Contents/MacOS
+  inflating: /Users/runner/work/anode/anode/build/macos/Build/Products/Release/Hiddify.app/Contents/Library/LoginItems//LaunchAtLoginHelper.app/Contents/Info.plist  
+  inflating: /Users/runner/work/anode/anode/build/macos/Build/Products/Release/Hiddify.app/Contents/Library/LoginItems//LaunchAtLoginHelper.app/Contents/PkgInfo  
+  inflating: /Users/runner/work/anode/anode/build/macos/Build/Products/Release/Hiddify.app/Contents/Library/LoginItems//LaunchAtLoginHelper.app/Contents/_CodeSignature/CodeResources  
+  inflating: /Users/runner/work/anode/anode/build/macos/Build/Products/Release/Hiddify.app/Contents/Library/LoginItems//LaunchAtLoginHelper.app/Contents/MacOS/LaunchAtLoginHelper  
+error: The specified item could not be found in the keychain.
+Command PhaseScriptExecution emitted errors but did not return a nonzero exit code to indicate failure
+warning: Run script build phase 'Run Script' will be run during every build because it does not specify any outputs. To address this issue, either add output dependencies to the script phase, or configure it to run in every build by unchecking "Based on dependency analysis" in the script phase. (in target 'Flutter Assemble' from project 'Runner')
+✓ Built build/macos/Build/Products/Release/Hiddify.app (364.3MB)
+{
+  "config": {
+    "mode": "release",
+    "arguments": {
+      "target": "lib/main_prod.dart",
+      "dart-define": {
+        "sentry_dsn": "",
+        "commit": "214c37f"
+      }
+    }
+  },
+  "outputDirectory": "build/macos/Build/Products/Release",
+  "duration": 720562,
+  "outputFiles": [
+    "./build/macos/Build/Products/Release/Hiddify.app"
+  ]
+}
+Successfully built Directory: 'build/macos/Build/Products/Release' in 720s
+$ cp -RH build/macos/Build/Products/Release/Hiddify.app dist/6.0.1+60001/hiddify-6.0.1+60001-macos_dmg
+$ cp -RH macos/packaging/dmg/. dist/6.0.1+60001/hiddify-6.0.1+60001-macos_dmg
+$ appdmg dist/6.0.1+60001/hiddify-6.0.1+60001-macos_dmg/make_config.json dist/6.0.1+60001/hiddify-6.0.1+60001-macos.dmg
+[ 1/21] Looking for target...                [ OK ]
+[ 2/21] Reading JSON Specification...        [ OK ]
+[ 3/21] Parsing JSON Specification...        [ OK ]
+[ 4/21] Validating JSON Specification...     [ OK ]
+[ 5/21] Looking for files...                 [ OK ]
+[ 6/21] Calculating size of image...         [ OK ]
+[ 7/21] Creating temporary image...          [ OK ]
+[ 8/21] Mounting temporary image...          [ OK ]
+[ 9/21] Making hidden background folder...   [ OK ]
+[10/21] Copying background...                [ OK ]
+[11/21] Reading background dimensions...     [ OK ]
+[12/21] Copying icon...                      [SKIP]
+[13/21] Setting icon...                      [SKIP]
+[14/21] Creating links...                    [ OK ]
+[15/21] Copying files...                     [ OK ]
+[16/21] Making all the visuals...            [ OK ]
+[17/21] Blessing image...                    [ OK ]
+[18/21] Unmounting temporary image...        [ OK ]
+[19/21] Finalizing image...                  [ OK ]
+[20/21] Signing image...                     [SKIP]
+[21/21] Removing temporary image...          [ OK ]
+[22/21] Removing target image...             [ OK ]
+
+Your image is ready:
+dist/6.0.1+60001/hiddify-6.0.1+60001-macos.dmg
+{
+  "config": {
+    "title": "Hiddify",
+    "background": "background.png",
+    "contents": [
+      {
+        "x": 440,
+        "y": 190,
+        "type": "link",
+        "path": "/Applications"
+      },
+      {
+        "x": 160,
+        "y": 190,
+        "type": "file",
+        "path": "Hiddify.app"
+      }
+    ],
+    "window": {
+      "size": {
+        "width": 600,
+        "height": 328
+      }
+    }
+  },
+  "artifacts": [
+    {
+      "type": "file",
+      "path": "dist/6.0.1+60001/hiddify-6.0.1+60001-macos.dmg"
+    }
+  ]
+}
+Successfully packaged dist/6.0.1+60001/hiddify-6.0.1+60001-macos.dmg
+Packaging hiddify 6.0.1+60001 as pkg:
+$ xcrun productbuild --component ./build/macos/Build/Products/Release/Hiddify.app /Applications dist/6.0.1+60001/hiddify-6.0.1+60001-macos-unsigned.pkg
+productbuild: Adding component at /Users/runner/work/anode/anode/./build/macos/Build/Products/Release/Hiddify.app
+productbuild: Wrote product to dist/6.0.1+60001/hiddify-6.0.1+60001-macos-unsigned.pkg
+productbuild: Supported OS versions: [Min: 12.0, Before: None]
+$ pkgutil --expand dist/6.0.1+60001/hiddify-6.0.1+60001-macos-unsigned.pkg dist/6.0.1+60001/hiddify-6.0.1+60001-macos-unsigned.pkg.expanded
+$ pkgutil --flatten dist/6.0.1+60001/hiddify-6.0.1+60001-macos-unsigned.pkg.expanded dist/6.0.1+60001/hiddify-6.0.1+60001-macos-unsigned.pkg
+{
+  "config": {
+    "install-path": "/Applications"
+  },
+  "artifacts": [
+    {
+      "type": "file",
+      "path": "dist/6.0.1+60001/hiddify-6.0.1+60001-macos.pkg"
+    }
+  ]
+}
+Successfully packaged dist/6.0.1+60001/hiddify-6.0.1+60001-macos.pkg
+exit 0

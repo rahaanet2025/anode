@@ -1,0 +1,8 @@
+1331:curl -fL --retry 5 --retry-delay 5 --retry-all-errors https://github.com/hiddify/hiddify-core/releases/download/v6.0.0/hiddify-lib-linux-arm64.tar.gz | tar xz -C hiddify-core/bin/
+1667:	libgpg-error.so.0 => /lib/aarch64-linux-gnu/libgpg-error.so.0 (0x0000ff553f8a0000)
+1756:	libgpg-error.so.0 => /lib/aarch64-linux-gnu/libgpg-error.so.0 (0x0000fff1ba900000)
+1843:	libgpg-error.so.0 => /lib/aarch64-linux-gnu/libgpg-error.so.0 (0x0000ffbda7230000)
+1918:	libgpg-error.so.0 => /lib/aarch64-linux-gnu/libgpg-error.so.0 (0x0000ff97d54d0000)
+1993:	libgpg-error.so.0 => /lib/aarch64-linux-gnu/libgpg-error.so.0 (0x0000ffc5dcd10000)
+2069:	libgpg-error.so.0 => /lib/aarch64-linux-gnu/libgpg-error.so.0 (0x0000ff53631d0000)
+2148:	libgpg-error.so.0 => /lib/aarch64-linux-gnu/libgpg-error.so.0 (0x0000ff7765490000)

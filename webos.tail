@@ -1,0 +1,6 @@
+$ ares-package webos/app webos/service -o out
+Create com.anode.tv_6.0.1_all.ipk to /home/runner/work/anode/anode/out
+[Warning] The Node.js version available on the target device may be lower than your development environment. Check the supported version before using recent Node.js features:
+https://webostv.developer.lge.com/develop/guides/js-service-basics#supported-nodejs-version
+Success
+exit 0
